@@ -1115,6 +1115,27 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s2camp-feature-actions{display:flex;gap:10px;margin-top:auto;flex-wrap:wrap;}
 .s2camp-feature-actions .btn{padding:10px 20px;font-size:13px;}
 /* 자료 카테고리 — 아이콘 + 명칭 + 건수를 가진 선택형 카드(썸네일 카드) */
+/* 관련 자료 팝업 — 썸네일 · 클립명 · 자료유형만 간단히 */
+.s2rel-overlay{display:none;position:fixed;inset:0;background:rgba(15,40,70,0.45);backdrop-filter:blur(4px);z-index:1200;align-items:center;justify-content:center;padding:20px;}
+.s2rel-overlay.open{display:flex;}
+.s2rel-modal{background:#fff;border-radius:16px;width:min(920px,100%);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+.s2rel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 22px 16px;border-bottom:1px solid var(--border);}
+.s2rel-head-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0;}
+.s2rel-dl{border:none;background:var(--primary);color:#fff;font-size:12.5px;font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;white-space:nowrap;}
+.s2rel-dl:hover{background:var(--primary-dark);}
+.s2rel-item{cursor:pointer;}
+.s2rel-item:hover .s2rel-thumb{border-color:var(--primary);box-shadow:0 4px 14px rgba(0,0,0,.10);}
+.s2rel-item:hover .s2rel-name{color:var(--primary-dark);}
+.s2rel-title{font-size:16px;font-weight:800;color:var(--gray-800,#1f2937);}
+.s2rel-close{border:none;background:transparent;font-size:18px;cursor:pointer;color:var(--gray-400);width:32px;height:32px;border-radius:8px;}
+.s2rel-close:hover{background:var(--primary-light);color:var(--primary-dark);}
+.s2rel-grid{padding:18px 22px 22px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+.s2rel-item{display:flex;flex-direction:column;gap:6px;}
+.s2rel-thumb{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--primary-light);display:flex;align-items:center;justify-content:center;border:1px solid var(--border);}
+.s2rel-thumb img{width:100%;height:100%;object-fit:cover;}
+.s2rel-emoji{font-size:34px;}
+.s2rel-name{font-size:12.5px;font-weight:700;line-height:1.35;word-break:keep-all;}
+.s2rel-type{align-self:flex-start;font-size:10.5px;font-weight:700;color:var(--primary-dark);background:var(--primary-light);border-radius:6px;padding:2px 7px;}
 .s2camp-catgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:22px;}
 .s2camp-catcard{display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--white);
   border:1.5px solid var(--border);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;
@@ -1930,6 +1951,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .sb-menu-item:hover .sb-icon,
 .sb-menu-item.active .sb-icon{background:rgba(58,174,224,0.18);}
 .sb-menu-text{flex:1;line-height:1.3;}
+.sb-phase{font-size:11px;font-weight:500;margin-left:4px;}
+#sb-schedule .sb-menu-text,#sb-archive .sb-menu-text,#sb-create .sb-menu-text{color:var(--gray-400);opacity:.7;}
 .sb-menu-sub{display:block;font-size:10px;font-weight:400;color:var(--gray-400);margin-top:1px;}
 .sb-badge{
   background:linear-gradient(135deg,var(--primary),#6dd5ed);
@@ -4424,13 +4447,14 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
   font-size:12.5px;padding:9px 16px;border-color:rgba(58,174,224,0.32);
   box-shadow:0 4px 14px rgba(30,80,120,0.16);}
 @media (max-width:1024px){.s4n-cart-hint{display:none;}}
-/* 펼친 패널 — 360~400px, 우측 여백 16~24px, 헤더 아래 배치, 내부 스크롤(요청 규칙 1-3) */
+/* 펼친 패널 — 목차의 가장 긴 제목과 이동 화살표가 한 줄에 들어가는 컴팩트 너비 */
 /* 펼친 패널은 접힌 캡슐(60px 폭) 위에 겹치지 않도록 캡슐 왼쪽에 배치 — 캡슐 아이콘이
    패널이 열린 동안에도 계속 보이고 클릭 가능해야 "같은 아이콘 재클릭으로 닫기/다른
    아이콘으로 탭 전환"이 그대로 동작한다 */
-.s4n-float-panel{position:absolute;top:0;right:76px;width:380px;max-width:calc(100vw - 108px);max-height:calc(100vh - 170px);display:flex;flex-direction:column;background:var(--white);border:1px solid rgba(58,174,224,0.18);border-radius:16px;box-shadow:0 12px 32px rgba(30,80,120,0.16);overflow:hidden;animation:s4FloatSlideIn .18s ease;}
+.s4n-float-panel{position:absolute;top:0;right:76px;width:304px;max-width:calc(100vw - 108px);max-height:calc(100vh - 170px);display:flex;flex-direction:column;background:var(--white);border:1px solid rgba(58,174,224,0.18);border-radius:16px;box-shadow:0 12px 32px rgba(30,80,120,0.16);overflow:hidden;animation:s4FloatSlideIn .18s ease;}
 @keyframes s4FloatSlideIn{from{opacity:0;transform:translate(8px,-6px);}to{opacity:1;transform:translate(0,0);}}
 .s4n-float-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 6px 16px;border-bottom:1px solid rgba(58,174,224,0.12);flex-shrink:0;}
+.s4n-float-head-title{min-width:0;padding:5px 0;color:#18384D;font-size:13px;font-weight:900;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .s4n-float-tabs{display:flex;gap:2px;flex-wrap:wrap;}
 .s4n-float-tab{padding:8px 9px;border:none;background:transparent;border-radius:8px;font-size:12px;font-weight:700;color:var(--gray-500);cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .15s,color .15s;}
 .s4n-float-tab.active{background:var(--primary-light);color:var(--primary-dark);}
@@ -4439,6 +4463,53 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4n-float-body{overflow-y:auto;padding:14px 16px 16px;}
 .s4n-float-pane .s4n-pkg-list{padding:0;}
 .s4n-float-pane .s4n-pkg-btn-wrap{padding:12px 0 0;}
+
+/* 이번 놀이 한눈에 보기 — 중앙의 수업 정보 바를 우측 첫 탭으로 옮긴 간결한 세로 목록 */
+.s4n-float-overview{padding:2px 2px 15px;}
+.s4n-float-overview-list{display:flex;flex-direction:column;gap:14px;}
+.s4n-float-overview-item{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;column-gap:11px;}
+.s4n-float-overview-icon{width:38px;height:38px;border-radius:11px;background:#F0F5F8;color:#60798C;display:flex;align-items:center;justify-content:center;}
+.s4n-float-overview-icon svg{width:20px;height:20px;display:block;}
+.s4n-float-overview-copy{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.s4n-float-overview-label{font-size:10.5px;font-weight:800;color:#8A9DAD;line-height:1.3;}
+.s4n-float-overview-value{font-size:14px;font-weight:400;color:#172B3D;line-height:1.45;word-break:keep-all;}
+.s4n-float-section-divider{height:1px;background:#E6EDF2;margin:1px 0 14px;}
+.s4n-float-section-title{font-size:12.5px;font-weight:800;color:#31485C;margin-bottom:9px;}
+.s4n-float-material-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;}
+.s4n-float-material-title{font-size:12.5px;font-weight:800;color:#31485C;}
+.s4n-float-material-count{display:inline-flex;align-items:center;justify-content:center;min-width:29px;height:20px;padding:0 7px;border-radius:10px;background:#EAF7FD;color:#148ABD;font-size:10.5px;font-weight:900;}
+.s4n-float-material-list{display:flex;flex-direction:column;gap:6px;}
+.s4n-float-material-item{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:10px;padding:8px;border:1px solid #E2EBF1;border-radius:10px;background:#fff;text-align:left;font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s;}
+.s4n-float-material-item:hover{border-color:#8FD3EF;background:#F5FBFE;}
+.s4n-float-material-thumb{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#F1F5F8;font-size:18px;}
+.s4n-float-material-copy{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.s4n-float-material-name{overflow:hidden;color:#1B3043;font-size:12.5px;font-weight:800;line-height:1.35;text-overflow:ellipsis;white-space:nowrap;}
+.s4n-float-material-type{color:#8498A8;font-size:10.5px;font-weight:700;line-height:1.3;}
+.s4n-float-material-empty{padding:18px 10px;border-radius:10px;background:#F6F9FB;color:#8093A2;font-size:12px;line-height:1.5;text-align:center;}
+.s4n-float-material-more{width:100%;margin-top:10px;padding:9px 12px;border:1px solid #B9DDED;border-radius:9px;background:#fff;color:#1688B8;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s;}
+.s4n-float-material-more:hover{background:#EFF9FD;border-color:#75C7E8;}
+
+/* 수업 구성 안내 + 목차형 내비게이션 */
+.s4n-toc-summary{margin:0 2px 8px;color:#657D8D;font-size:11.5px;line-height:1.5;}
+.s4n-toc-summary strong{color:#176F98;font-weight:400;}
+.s4n-toc-list{display:flex;flex-direction:column;}
+.s4n-toc-item{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 14px;align-items:center;column-gap:9px;padding:11px 6px;border:0;border-bottom:1px solid #E7EEF2;background:transparent;color:#304C5E;text-align:left;font-family:inherit;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;}
+.s4n-toc-item:hover{background:#F0F9FD;color:#147FAE;}
+.s4n-toc-item.is-active{border-radius:9px;background:#EAF7FD;color:#137EAC;box-shadow:inset 0 0 0 1px #8FD2EE;}
+.s4n-toc-icon{width:30px;height:30px;border-radius:9px;background:#F0F5F8;color:#607C8E;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.s4n-toc-item.is-active .s4n-toc-icon,.s4n-toc-item:hover .s4n-toc-icon{background:#D7F0FB;color:#1388B9;}
+.s4n-toc-copy{display:flex;min-width:0;flex-direction:column;gap:2px;}
+.s4n-toc-title{font-size:12.5px;font-weight:850;line-height:1.35;}
+.s4n-toc-desc{color:#7B8E9B;font-size:10.5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.s4n-toc-item.is-active .s4n-toc-desc{color:#4F91AD;}
+.s4n-toc-arrow{color:#A0B2BD;font-size:13px;text-align:center;}
+.s4n-toc-target-highlight{position:relative;z-index:1;outline:2px solid rgba(52,169,222,.72);outline-offset:4px;border-radius:14px;animation:s4TocTargetPulse 1.35s ease both;}
+@keyframes s4TocTargetPulse{0%{box-shadow:0 0 0 0 rgba(52,169,222,.28);background-color:rgba(224,246,255,.55);}55%{box-shadow:0 0 0 10px rgba(52,169,222,.08);background-color:rgba(236,249,255,.32);}100%{box-shadow:0 0 0 0 rgba(52,169,222,0);background-color:transparent;}}
+@media(max-width:1024px){
+  .s4n-toc-item{padding:12px 8px;}
+  .s4n-toc-desc{white-space:normal;}
+}
+@media(prefers-reduced-motion:reduce){.s4n-toc-target-highlight{animation:none;}}
 
 /* 수업 준비 미리보기 — 읽기 전용 나열, 체크박스/삭제 버튼 없음(요청 규칙 2) */
 .s4n-prep-preview-title{font-size:14px;font-weight:800;color:var(--gray-800);margin-bottom:8px;}
@@ -4557,6 +4628,33 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4n-ops-tip-label{font-size:12.5px;font-weight:800;color:#b45309;margin-bottom:8px;}
 .s4n-ops-tip-item{font-size:12.5px;color:var(--gray-700);line-height:1.7;padding-left:14px;position:relative;}
 .s4n-ops-tip-item::before{content:'·';position:absolute;left:2px;color:#d97706;}
+/* AI 수업 흐름 요약 — 실제 flowItems를 단계 수만큼 가로 카드로 시각화한다. */
+.s4n-ai-overview{width:100%;margin-bottom:20px;padding:20px 22px 22px;border:1px solid #D8E8F1;border-radius:16px;background:#fff;box-shadow:0 2px 8px rgba(42,91,120,.06);}
+.s4n-ai-overview-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:17px;}
+.s4n-ai-overview-mark{width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:11px;background:#E7F6FD;color:#138FC4;font-size:17px;}
+.s4n-ai-overview-copy{min-width:0;flex:1;}
+.s4n-ai-overview-label{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px;font-weight:900;letter-spacing:.03em;color:#168DBD;}
+.s4n-ai-overview-sentence{font-size:15px;font-weight:800;color:#1A2E40;line-height:1.55;word-break:keep-all;}
+.s4n-ai-flow-track{display:flex;align-items:stretch;gap:24px;}
+.s4n-ai-flow-card{position:relative;flex:1 1 0;min-width:0;min-height:146px;padding:15px 14px 14px;border:1px solid rgba(90,126,148,.12);border-radius:14px;display:flex;flex-direction:column;align-items:flex-start;}
+.s4n-ai-flow-card:not(:last-child)::after{content:'→';position:absolute;right:-19px;top:50%;transform:translateY(-50%);width:14px;color:#8EB6C9;font-size:18px;font-weight:900;text-align:center;}
+.s4n-ai-flow-card--1{background:#EDF8FD;}
+.s4n-ai-flow-card--2{background:#EFFAF5;}
+.s4n-ai-flow-card--3{background:#FFF8E8;}
+.s4n-ai-flow-card--4{background:#F5F1FD;}
+.s4n-ai-flow-card--5{background:#FFF1F1;}
+.s4n-ai-flow-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;}
+.s4n-ai-flow-num{width:25px;height:25px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid rgba(83,125,148,.16);color:#42697E;font-size:11px;font-weight:900;}
+.s4n-ai-flow-icon{font-size:24px;line-height:1;filter:saturate(.82);}
+.s4n-ai-flow-title{font-size:13px;font-weight:900;color:#173047;line-height:1.4;word-break:keep-all;margin-bottom:6px;}
+.s4n-ai-flow-desc{font-size:11.5px;color:#61788A;line-height:1.55;word-break:keep-all;}
+@media(max-width:760px){
+  .s4n-ai-overview{padding:17px 16px 18px;}
+  .s4n-ai-overview-sentence{font-size:13.5px;}
+  .s4n-ai-flow-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+  .s4n-ai-flow-card{min-height:138px;padding:13px 12px;}
+  .s4n-ai-flow-card:not(:last-child)::after{display:none;}
+}
 /* 가정연계 예문 박스 — 연한 살구빛 크림 배경, 교사가 바로 복사해 쓸 수 있는 예문 영역이라
    다른 보조 박스보다 여백을 넉넉히 주고 제목을 또렷하게 강조한다 */
 .s4n-home-box{margin-top:14px;padding:20px 22px;border-radius:12px;background:linear-gradient(160deg,#fff6ee,#fffaf3);border:1px solid rgba(234,145,90,0.25);}
@@ -4589,7 +4687,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4n-mats-collapse-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:var(--gray-700);}
 .s4n-mats-collapse-toggle:hover{background:#f8fbfe;}
 .s4n-mats-collapse-toggle span{display:flex;align-items:center;gap:8px;}
-.s4n-mats-collapse-arrow{transition:transform .15s;color:var(--gray-400);}
+.s4n-mats-collapse-right{gap:12px;}
+.s4n-mats-head-dl{padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;}
+.s4n-mats-collapse-arrow{transition:transform .15s;color:var(--gray-500);font-size:22px;line-height:1;}
 .s4n-mats-collapse-arrow.is-open{transform:rotate(180deg);}
 .s4n-mats-collapse-body{border-top:1px solid rgba(58,174,224,0.10);}
 /* 수업 자료 설명 */
@@ -4601,30 +4701,58 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 
 /* ══ 최종 CTA — "이번 놀이 자료 모아보기" 아래, "추천 놀이 다시 선택" 위. 놀이 흐름·자료
    확인이 여기서 끝나지 않고 수업계획 추가/보관함 저장으로 이어지게 하는 완료 액션 영역 ══ */
-.s4n-final-cta{margin-top:8px;margin-bottom:20px;padding:36px 28px;border-radius:16px;background:#F4F8FB;border:1px solid rgba(58,174,224,0.14);text-align:center;}
-.s4n-final-cta-title{font-size:20px;font-weight:900;color:#1a2e40;margin-bottom:8px;}
-.s4n-final-cta-desc{font-size:13.5px;color:var(--gray-500);line-height:1.6;margin-bottom:6px;}
-.s4n-final-cta-subnote{font-size:12px;color:var(--gray-400);margin-bottom:14px;}
+.s4n-final-cta{position:fixed;left:0;right:0;bottom:0;z-index:480;margin:0;padding:0 28px;border-radius:0;background:#FFFFFF;border:0;border-top:1px solid #D1E1EB;box-shadow:0 -6px 24px rgba(26,46,64,.12);text-align:left;backdrop-filter:blur(8px);}
+.s4n-final-hint{position:absolute;right:max(28px,calc((100vw - 1100px)/2));bottom:calc(100% + 10px);display:flex;align-items:center;gap:8px;max-width:calc(100vw - 56px);padding:10px 12px 10px 13px;border:1.5px solid #34A9DE;border-radius:12px;background:#FFFFFF;color:#145C82;box-shadow:0 14px 34px rgba(20,92,130,.28),0 3px 10px rgba(20,92,130,.16);font-size:12.5px;font-weight:600;line-height:1.4;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(6px);pointer-events:none;transition:opacity .24s ease,transform .24s ease,visibility 0s linear .24s;}
+.s4n-final-hint.is-visible{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto;transition-delay:0s;}
+.s4n-final-hint::after{content:'';position:absolute;right:92px;top:100%;width:12px;height:12px;background:#FFFFFF;border-right:1.5px solid #34A9DE;border-bottom:1.5px solid #34A9DE;box-shadow:3px 3px 5px rgba(20,92,130,.12);transform:translateY(-6px) rotate(45deg);}
+.s4n-final-hint-spark{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#E3F6FD;color:#1699CE;font-size:12px;}
+.s4n-final-hint-text{min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.s4n-final-hint-close{position:relative;z-index:1;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;border:0;border-radius:7px;background:transparent;color:#6E98AA;font-family:inherit;font-size:15px;line-height:1;cursor:pointer;transition:background .15s,color .15s;}
+.s4n-final-hint-close:hover{background:#D4F1FC;color:#126E94;}
+.s4n-final-hint-close:focus-visible{outline:2px solid #3AAEE0;outline-offset:2px;}
+.s4n-final-cta-layout{width:min(1100px,calc(100vw - 56px));min-height:74px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:22px;}
+.s4n-final-cta-copy{min-width:0;flex:1;}
+.s4n-final-cta-eyebrow{font-size:10.5px;font-weight:800;color:#6F8797;margin-bottom:3px;}
+.s4n-final-cta-title{font-size:14px;font-weight:900;color:#10283B;margin:0;line-height:1.4;}
+.s4n-final-cta-desc{font-size:12px;color:#4F6675;line-height:1.5;margin-top:2px;}
+.s4n-final-cta-subnote{font-size:11px;color:var(--gray-400);margin-top:5px;}
 .s4n-plan-added-badge{display:inline-flex;align-items:center;padding:5px 14px;border-radius:20px;background:#EAF7EF;color:#1F9D55;font-size:12px;font-weight:800;margin-bottom:12px;}
-.s4n-final-cta-status-row{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.s4n-final-cta-status-row{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:7px;margin-top:7px;}
 .s4n-final-status-chip{display:inline-flex;align-items:center;padding:4px 12px;border-radius:20px;background:#fff;border:1.5px solid var(--border);color:var(--gray-600);font-size:11.5px;font-weight:700;}
 .s4n-final-status-chip--done{background:#EAF7EF;border-color:rgba(31,157,85,0.25);color:#1F9D55;}
-.s4n-final-cta-btns{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
-.s4n-final-btn-primary{flex:0 1 260px;padding:15px 20px;border:none;border-radius:10px;background:var(--primary);color:#fff;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;transition:background .15s,transform .1s;}
+.s4n-final-cta-btns{display:flex;justify-content:flex-end;align-items:center;flex-wrap:nowrap;gap:10px;margin:0;flex-shrink:0;}
+.s4n-final-btn-primary{flex:0 0 auto;min-width:220px;padding:14px 22px;border:none;border-radius:11px;background:var(--primary);color:#fff;font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;transition:background .15s,transform .1s;}
 .s4n-final-btn-primary:hover{background:var(--primary-dark);}
 .s4n-final-btn-primary:disabled{background:#cbd5e1;color:#94a3b8;cursor:not-allowed;}
-.s4n-final-btn-secondary{flex:0 1 220px;padding:15px 20px;border:1.5px solid rgba(58,174,224,0.35);border-radius:10px;background:#fff;color:var(--primary-dark);font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s;}
+.s4n-final-btn-secondary{flex:0 0 auto;min-width:200px;padding:13px 21px;border:1.5px solid #AFC8D8;border-radius:11px;background:#fff;color:#405D70;font-size:13px;font-weight:900;font-family:inherit;cursor:pointer;transition:background .15s,border-color .15s;}
 .s4n-final-btn-secondary:hover{background:var(--primary-light);}
 .s4n-final-btn-secondary:disabled{background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0;cursor:not-allowed;}
 /* 완료 상태 — 주요 CTA(파란색)보다 한 단계 약한 완료 색(그린)으로 구분, 아이콘(✓)은 텍스트에 포함 */
 .s4n-final-btn-primary.is-done,.s4n-final-btn-secondary.is-done{background:#EAF7EF;color:#1F9D55;border:1.5px solid rgba(31,157,85,0.25);cursor:default;}
 .s4n-final-btn-primary.is-done:hover,.s4n-final-btn-secondary.is-done:hover{background:#EAF7EF;}
-.s4n-final-btn-ghost{padding:8px 4px;border:none;background:transparent;color:var(--gray-500);font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.s4n-final-btn-ghost{padding:8px 4px;border:none;background:transparent;color:var(--gray-500);font-size:11.5px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
 .s4n-final-btn-ghost:hover{color:var(--gray-700);}
+@media(min-width:1025px){
+  #step4{padding-bottom:108px;}
+}
+@media(max-width:1024px){
+  .s4n-final-cta{position:static;margin-top:8px;margin-bottom:20px;padding:22px 18px;border:1px solid #D1E1EB;border-radius:16px;background:#FFFFFF;box-shadow:0 -6px 24px rgba(26,46,64,.12);text-align:center;backdrop-filter:none;}
+  .s4n-final-hint{right:18px;bottom:calc(100% + 8px);max-width:calc(100vw - 36px);}
+  .s4n-final-hint::after{right:58px;}
+  .s4n-final-cta-layout{width:100%;min-height:0;display:block;}
+  .s4n-final-cta-title{font-size:18px;}
+  .s4n-final-cta-eyebrow,.s4n-final-cta-desc,.s4n-final-cta-subnote{margin-top:6px;}
+  .s4n-final-cta-status-row{justify-content:center;}
+  .s4n-final-cta-btns{justify-content:center;flex-wrap:wrap;margin-top:16px;}
+}
 @media(max-width:680px){
-  .s4n-final-cta{padding:26px 18px;}
+  .s4n-final-hint{left:12px;right:12px;max-width:none;font-size:11.5px;white-space:normal;text-align:left;}
+  .s4n-final-hint::after{right:42px;}
   .s4n-final-cta-btns{flex-direction:column;}
-  .s4n-final-btn-primary,.s4n-final-btn-secondary{flex:none;width:100%;}
+  .s4n-final-btn-primary,.s4n-final-btn-secondary{flex:none;width:100%;min-width:0;}
+}
+@media(prefers-reduced-motion:reduce){
+  .s4n-final-hint{transition:none;}
 }
 
 /* 로그인 안내 모달 — 기존 modal-overlay/modal-box 톤 재사용 */
@@ -4692,32 +4820,40 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 
 /* ══ Step 03 상단 Hero Section — 카드형 박스 제거, 화면 폭 전체를 쓰는 옅은 블루 톤 소개
    영역으로 재구성. STEP 라벨 → 대형 타이틀 → 설명 → 태그 → 요약정보 순으로 중앙 정렬한다. ══ */
-.s4n-title-row{position:relative;margin:-18px -18px 32px;padding:52px 40px 40px;
-  background:linear-gradient(180deg,#F4F9FD 0%,#F7FBFE 100%);
-  border:none;border-radius:16px 16px 0 0;box-shadow:none;
-  border-bottom:1px solid rgba(58,174,224,0.14);}
-.s4n-hero-inner{max-width:760px;margin:0 auto;text-align:center;}
-.s4n-title-actions{position:absolute;top:20px;right:24px;display:flex;align-items:center;gap:8px;}
-.s4n-mini-header{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--primary-dark);text-transform:uppercase;margin-bottom:20px;}
-.s4n-play-title{font-size:40px;font-weight:900;color:#0F172A;line-height:1.28;letter-spacing:-0.01em;margin-bottom:20px;}
-.s4n-play-desc{font-size:16px;font-weight:400;color:#475569;line-height:1.7;max-width:640px;margin:0 auto;}
-.s4n-cond-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:0;margin-top:24px;border-top:none;}
-/* 요약 정보 — 예상 시간 / 필수 자료 / 핵심 준비물 3분할 흰색 바(요청 5번) */
-.s4n-hero-summary-bar{margin-top:24px;display:inline-flex;align-items:stretch;gap:0;
-  background:#fff;border:1px solid rgba(58,174,224,0.18);border-radius:14px;
-  box-shadow:0 2px 10px rgba(30,80,120,0.06);padding:14px 28px;}
-.s4n-hero-summary-item{display:flex;align-items:center;gap:10px;padding:0 24px;}
-.s4n-hero-summary-icon{font-size:18px;flex-shrink:0;}
-.s4n-hero-summary-text{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
-.s4n-hero-summary-label{font-size:11px;font-weight:700;color:var(--gray-500);}
-.s4n-hero-summary-value{font-size:14px;font-weight:900;color:#0F172A;white-space:nowrap;}
-.s4n-hero-summary-div{width:1px;background:rgba(15,23,42,0.10);margin:2px 0;}
+.s4n-title-row{position:relative;margin:-18px -18px 20px;padding:46px 40px 26px;
+  background:#F4F8FB;border:none;border-radius:16px 16px 0 0;box-shadow:none;}
+.s4n-hero-inner{max-width:900px;margin:0 auto;text-align:center;}
+.s4n-title-actions{display:none;}
+.s4n-mini-header{display:inline-flex;align-items:center;padding:6px 14px;border-radius:20px;background:#E6F5FC;font-size:11px;font-weight:900;letter-spacing:.02em;color:#1088BD;text-transform:uppercase;margin-bottom:16px;}
+.s4n-play-title{font-size:38px;font-weight:900;color:#0B1C31;line-height:1.25;letter-spacing:-.035em;margin-bottom:13px;}
+.s4n-play-desc{font-size:16px;font-weight:400;color:#536B80;line-height:1.7;max-width:760px;margin:0 auto;}
+.s4n-cond-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-top:0;margin-top:23px;border-top:none;}
+.s4n-cond-chip{font-size:12px;font-weight:800;padding:7px 14px;border-radius:18px;border:1px solid #D7E3EC;background:#F1F5F8;color:#4D6173;}
+.s4n-cond-chip--1{border-color:#8ED4F1;background:#EEF9FF;color:#168DBD;}
+.s4n-cond-chip--2{border-color:#A9E5CA;background:#EFFCF6;color:#16815F;}
+.s4n-cond-chip--3{border-color:#F5CA75;background:#FFFAF0;color:#C06B0B;}
+#s4PrepSummaryBar{display:none;}
+/* 요약 정보 — 예상 시간 / 활용 교육 자료 / 핵심 준비물 3분할 흰색 카드 */
+.s4n-hero-summary-bar{width:100%;display:flex;align-items:stretch;gap:0;
+  background:#fff;border:1px solid #D9E5ED;border-radius:16px;
+  box-shadow:0 2px 5px rgba(47,78,101,.07);padding:23px 26px;}
+.s4n-hero-summary-item{display:flex;align-items:center;gap:14px;flex:.72 1 0;min-width:0;padding:0 24px;}
+.s4n-hero-summary-item:first-child{padding-left:0;}
+.s4n-hero-summary-item:nth-of-type(3){flex:.82 1 0;}
+.s4n-hero-summary-item:last-child{flex:1.65 1 0;padding-right:0;}
+.s4n-hero-summary-icon{width:48px;height:48px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0;color:#66798A;background:#EEF2F5;}
+.s4n-hero-summary-item--green .s4n-hero-summary-icon,
+.s4n-hero-summary-item--yellow .s4n-hero-summary-icon{color:#66798A;background:#EEF2F5;}
+.s4n-hero-summary-icon svg{width:24px;height:24px;display:block;}
+.s4n-hero-summary-text{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;}
+.s4n-hero-summary-label{font-size:11px;font-weight:800;color:#8DA0B0;}
+.s4n-hero-summary-value{font-size:16px;font-weight:900;color:#15263A;line-height:1.35;white-space:normal;}
+.s4n-hero-summary-div{width:1px;background:#EDF1F4;margin:0;flex:none;}
 @media (max-width:720px){
   .s4n-title-row{padding:40px 20px 28px;}
   .s4n-play-title{font-size:28px;}
-  .s4n-title-actions{position:static;justify-content:flex-end;margin-bottom:12px;}
-  .s4n-hero-summary-bar{display:flex;flex-wrap:wrap;justify-content:center;padding:12px 16px;}
-  .s4n-hero-summary-item{padding:6px 14px;}
+  .s4n-hero-summary-bar{display:flex;flex-direction:column;padding:12px 16px;}
+  .s4n-hero-summary-item,.s4n-hero-summary-item:first-child,.s4n-hero-summary-item:last-child{width:100%;padding:10px 0;}
   .s4n-hero-summary-div{display:none;}
 }
 
@@ -4776,6 +4912,10 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4n-mat-tile-label{display:inline-block;margin-top:4px;font-size:9px;font-weight:700;padding:1px 6px;border-radius:8px;background:rgba(245,158,11,0.12);color:#b45309;}
 /* 이 자료가 어느 놀이 단계에서 쓰였는지 알려주는 아주 작은 보조 정보(강조하지 않음) */
 .s4n-mat-tile-steps{display:block;margin-top:3px;font-size:9.5px;font-weight:600;color:var(--gray-400);}
+/* 단계별 활용 자료도 하단 모아보기와 같은 .s4n-mat-tile 컴포넌트를 사용한다.
+   배치 컨테이너만 단계 카드 폭에 맞춰 줄바꿈하며 카드 자체 크기·스타일은 동일하다. */
+.s4n-stage-materials{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 12px;}
+.s4n-stage-materials .s4n-mat-tile{flex:0 0 132px;width:132px;}
 
 /* 활용 자료 — 가로형 미니 카드 (요청 규칙 6: 큰 정사각 카드 대신 작게 노출) */
 .s4n-mats-mini-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px;}
@@ -4812,10 +4952,17 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4n-question-row{display:flex;align-items:baseline;gap:6px;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--primary-light);}
 .s4n-question-label{font-size:11.5px;font-weight:800;color:var(--primary-dark);flex-shrink:0;}
 .s4n-question-text{font-size:13px;font-weight:700;color:var(--gray-800);}
-/* 관찰 포인트 — 교사 도움말(접힘)과 분리해 다른 기본 정보와 같은 레벨로 항상 노출 */
-.s4n-observe-row{display:flex;align-items:baseline;gap:6px;margin-top:10px;padding:8px 12px;border-radius:8px;background:var(--gray-50);}
-.s4n-observe-label{font-size:11.5px;font-weight:800;color:var(--gray-600);flex-shrink:0;}
-.s4n-observe-text{font-size:12.5px;color:var(--gray-700);line-height:1.55;}
+/* 관찰 포인트 — 단계 컬러와 연결된 연한 안내 박스. 교사 도움말을 열지 않아도 핵심 관찰
+   기준을 빠르게 읽을 수 있도록 라벨과 내용을 한 줄 구조로 유지한다. */
+.s4n-observe-row{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px 16px;border-radius:10px;border:1px solid #BAE5F7;background:#F0FAFF;}
+.s4n-observe-label{font-size:12px;font-weight:900;color:#0F8EC3;flex-shrink:0;line-height:1.65;}
+.s4n-observe-text{font-size:12.5px;color:#435B6E;line-height:1.65;}
+.s4n-observe-row--c2{border-color:#B6EDCF;background:#EFFCF5;}
+.s4n-observe-row--c2 .s4n-observe-label{color:#0C9668;}
+.s4n-observe-row--c3{border-color:#DDD0FF;background:#F8F5FF;}
+.s4n-observe-row--c3 .s4n-observe-label{color:#7037D8;}
+.s4n-observe-row--c4{border-color:#F6D78E;background:#FFFAF0;}
+.s4n-observe-row--c4 .s4n-observe-label{color:#C66E06;}
 
 /* ══ 본 흐름 하단 보조 섹션 3종 — 정보 위계: 오늘의 발견 > 가정연계 > 아이 반응 말걸기 ══
    페이지 배경(#f5faff)과 확실히 구분되도록 모두 흰색 카드 바탕을 기본으로 삼고,
@@ -4851,16 +4998,19 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4n-tkfind-point-row b{color:#fff;}
 /* "다른 영역의 놀이도 살펴볼까요?" — 알림장 예문 바로 아래, 컴팩트한 3카드 탐색 섹션.
    이미지/썸네일/CTA 버튼/태그 없이 흰 카드+옅은 테두리만 쓰고, 카드 전체가 클릭 영역이다. */
-.s4n-otherarea-wrap{margin-top:38px;margin-bottom:32px;padding:24px;background:#EAF4FA;border:1px solid #C5E0EF;border-radius:16px;}
-.s4n-otherarea-title{font-size:16px;font-weight:900;color:var(--gray-800,#1e2d3d);}
-.s4n-otherarea-desc{font-size:12px;color:var(--gray-500,#7a8a99);margin-top:4px;}
-.s4n-otherarea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;}
+.s4n-otherarea-wrap{margin-top:38px;margin-bottom:32px;padding:28px 30px;background:#F1FAFF;border:1px solid #CBE6F4;border-radius:16px;}
+.s4n-otherarea-title{font-size:18px;font-weight:900;color:var(--gray-800,#1e2d3d);}
+.s4n-otherarea-desc{font-size:12px;color:var(--gray-500,#7a8a99);margin-top:5px;}
+.s4n-otherarea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
 @media (max-width:720px){.s4n-otherarea-grid{grid-template-columns:1fr;}}
-.s4n-otherarea-card{height:100%;text-align:left;background:#fff;border:1px solid rgba(15,23,42,0.10);border-radius:12px;padding:14px 16px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s;}
+.s4n-otherarea-card{height:100%;text-align:left;background:#fff;border:1px solid #D8E5ED;border-radius:12px;padding:18px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s,transform .15s;}
 .s4n-otherarea-card:hover{border-color:var(--primary);box-shadow:0 2px 10px rgba(58,174,224,0.14);}
-.s4n-otherarea-chip{font-size:10.5px;font-weight:800;color:var(--primary-dark);margin-bottom:6px;}
-.s4n-otherarea-card-title{font-size:12.5px;font-weight:900;color:#1e2d3d;line-height:1.4;margin-bottom:4px;}
-.s4n-otherarea-card-desc{font-size:11.5px;color:#7a8a99;line-height:1.5;}
+.s4n-otherarea-card:hover{transform:translateY(-1px);}
+.s4n-otherarea-chip{align-self:flex-start;font-size:10.5px;font-weight:900;color:#0E9566;background:#E7FBF2;border-radius:6px;padding:4px 8px;margin-bottom:9px;}
+.s4n-otherarea-card--tone2 .s4n-otherarea-chip{color:#C87208;background:#FFF5DC;}
+.s4n-otherarea-card--tone3 .s4n-otherarea-chip{color:#DC5363;background:#FFEAEC;}
+.s4n-otherarea-card-title{font-size:14px;font-weight:900;color:#1e2d3d;line-height:1.45;margin-bottom:7px;}
+.s4n-otherarea-card-desc{font-size:11.5px;color:#6E8293;line-height:1.6;}
 
 /* 2순위: 가정연계 — 오늘의 발견보다 한 단계 낮은 강조. 좌측 컬러 바 + 중간 톤 테두리/그림자.
    기본은 한 줄 요약만, 상세는 접힘(요청 규칙 2·10) */
@@ -4873,6 +5023,35 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4n-home-actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap;}
 .s4n-home-actions .s4n-help-toggle{margin-top:0;flex:0 0 auto;background:#fff6ee;border-color:rgba(234,145,90,0.35);color:#c2530f;}
 .s4n-home-actions .s4n-help-toggle:hover{background:#fff0e0;}
+
+/* STEP 03 수업 후 기록 예문 — 알림장/아동 관찰기록을 한 카드 안에서 전환 */
+.s4n-postrecord-block{background:#fff;border:1px solid #CFE2EC;border-left:4px solid #34A9DE;box-shadow:0 2px 9px rgba(35,83,112,.06);}
+.s4n-postrecord-block .s4n-home-summary-icon{width:32px;height:32px;border-radius:10px;background:#EAF7FD;color:#168DBD;display:inline-flex;align-items:center;justify-content:center;font-size:15px;}
+.s4n-postrecord-block .s4n-home-summary-text strong{color:#18384D;font-size:16px;}
+.s4n-postrecord-block .s4n-home-summary-text span{color:#718797;font-size:12px;}
+.s4n-postrecord-tabs{display:flex;gap:6px;margin-top:18px;padding:4px;border-radius:11px;background:#F2F6F8;}
+.s4n-postrecord-tab{flex:1;min-width:0;padding:9px 12px;border:0;border-radius:8px;background:transparent;color:#657C8C;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;}
+.s4n-postrecord-tab.active{background:#E7F6FD;color:#147FAE;box-shadow:0 1px 3px rgba(36,104,137,.08);}
+.s4n-postrecord-pane{display:none;padding-top:18px;}
+.s4n-postrecord-pane.active{display:block;}
+.s4n-postrecord-pane .s4n-home-box{margin:0;padding:0;border:0;border-radius:0;background:transparent;}
+.s4n-postrecord-content-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.s4n-postrecord-content-title{font-size:13.5px;font-weight:900;color:#1D3A4E;}
+.s4n-postrecord-copy{flex:none;padding:7px 12px;border:1px solid #A9D6E9;border-radius:8px;background:#fff;color:#147FAE;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;}
+.s4n-postrecord-copy:hover{background:#EFF9FD;border-color:#65BEE2;}
+.s4n-postrecord-block .s4n-home-box-text{font-size:13px;color:#334E60;line-height:1.85;}
+.s4n-postrecord-observe-section{padding:13px 0;border-top:1px solid #E8EFF3;}
+.s4n-postrecord-observe-section:first-of-type{padding-top:2px;border-top:0;}
+.s4n-postrecord-observe-section h4{margin:0 0 7px;color:#1D536F;font-size:12.5px;font-weight:900;}
+.s4n-postrecord-observe-section p{margin:0;color:#3B5363;font-size:12.8px;line-height:1.8;white-space:normal;}
+.s4n-postrecord-disclaimer{margin-top:12px;padding-top:11px;border-top:1px solid #E8EFF3;color:#7B8F9C;font-size:11px;line-height:1.55;}
+.s4n-postrecord-notice-action{margin-top:14px;}
+@media(max-width:680px){
+  .s4n-postrecord-block{padding:18px 16px;}
+  .s4n-postrecord-tabs{gap:4px;}
+  .s4n-postrecord-tab{padding:9px 6px;font-size:12px;}
+  .s4n-postrecord-content-head{align-items:flex-start;}
+}
 
 /* 수업 준비 요약 바 — 제목 아래 컴팩트한 한두 줄, 큰 카드로 만들지 않음(요청 규칙 2) */
 .s4n-prep-summary-bar{margin-top:8px;padding:8px 14px;border-radius:9px;background:var(--gray-50);border:1px solid var(--border);}
@@ -5154,7 +5333,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
     <button class="sb-menu-item" id="sb-schedule" onclick="sbNav('schedule')">
       <div class="sb-icon">📅</div>
       <div class="sb-menu-text">
-        내 수업 계획
+        내 수업 계획<span class="sb-phase">(2차)</span>
         <span class="sb-menu-sub">월간 수업 일정 관리</span>
       </div>
     </button>
@@ -5165,7 +5344,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
     <button class="sb-menu-item" id="sb-archive" onclick="sbNav('archive')">
       <div class="sb-icon">🗂️</div>
       <div class="sb-menu-text">
-        함께하는 자료실
+        함께하는 자료실<span class="sb-phase">(2차)</span>
         <span class="sb-menu-sub">내부 자료 기반 놀이자료 모음</span>
       </div>
     </button>
@@ -5173,7 +5352,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
     <button class="sb-menu-item" id="sb-create" onclick="sbNav('create')">
       <div class="sb-icon">🔍</div>
       <div class="sb-menu-text">
-        놀이자료 추천받기
+        놀이자료 추천받기<span class="sb-phase">(2차)</span>
         <span class="sb-menu-sub">검색어 기반 자료 추천</span>
       </div>
     </button>
@@ -5253,12 +5432,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
         <div style="display:flex;gap:8px;margin-bottom:10px;">
           <select class="arch-flt" id="mainFilterAge" style="font-size:13px;padding:8px 28px 8px 11px;" onchange="updateMainFilterTime()">
             <option value="">연령</option>
-            <option value="0세">0세</option>
-            <option value="1세">1세</option>
-            <option value="2세">2세</option>
-            <option value="3세">3세</option>
-            <option value="4세">4세</option>
-            <option value="5세">5세</option>
+            <option value="영아(0~2세)">영아(0~2세)</option>
+            <option value="유아(3~5세)">유아(3~5세)</option>
           </select>
           <select class="arch-flt" id="mainFilterMonth" style="font-size:13px;padding:8px 28px 8px 11px;" onchange="updateSearchChips();renderKeywordChips()">
             <option value="">월/주제</option>
@@ -5846,14 +6021,6 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
               <div class="s23-row-label">연결 영역 (자동)</div>
               <div id="s23AreaValue"><span class="s23-row-empty">선택 전</span></div>
             </div>
-            <div>
-              <div class="s23-row-label">자료유형</div>
-              <div id="s23MatTypeValue"><span class="s23-row-empty">선택 전</span></div>
-            </div>
-            <div>
-              <div class="s23-row-label">추가 요청</div>
-              <div id="s23ExtraValue"><span class="s23-row-empty">아직 선택 전</span></div>
-            </div>
           </div>
         </div>
       </div><!-- /s23-sidebar -->
@@ -5888,9 +6055,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
           <div class="s4n-play-desc" id="s4nPlayDesc"></div>
           <!-- 조건 칩 바 -->
           <div class="s4n-cond-bar" id="s4nCondBar"></div>
-          <!-- 수업 준비 요약 — 예상 시간 / 필수 자료 / 핵심 준비물 3분할 바 -->
-          <div id="s4PrepSummaryBar"></div>
         </div>
+        <!-- 수업 준비 요약 — 제목 영역의 폭 제한과 분리해 본문 폭 전체를 쓰는 3분할 바 -->
+        <div id="s4PrepSummaryBar"></div>
       </div>
 
       <!-- 좌측 놀이 흐름 — 우측 사이드 컬럼이 없어져 전체 폭 사용 -->
@@ -5905,13 +6072,16 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 
           <!-- 이번 놀이 자료 모아보기 — 알림장 예문 바로 아래로 옮겨 한 섹션처럼 묶는다.
                우측 패널보다 눈에 띄지 않도록 기본 접힘 상태의 요약 바로 축소 -->
-          <div class="s4n-mats-collapse-wrap">
+          <div class="s4n-mats-collapse-wrap" id="s4MaterialsCollection">
             <button class="s4n-mats-collapse-toggle" onclick="toggleS4MatsCollapse()">
               <span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
                 이번 놀이 자료 모아보기 <span id="s4AllMatCount" class="s4-bottom-count-badge"></span>
               </span>
-              <span id="s4MatsToggleArrow" class="s4n-mats-collapse-arrow">▾</span>
+              <span class="s4n-mats-collapse-right">
+                <span id="s4MatsHeadDl" class="s4-dl-btn s4n-mats-head-dl" role="button" tabindex="0" onclick="event.stopPropagation();alert('전체 자료 ZIP 다운로드를 시작합니다.')">⬇ 전체 다운로드</span>
+                <span id="s4MatsToggleArrow" class="s4n-mats-collapse-arrow">▾</span>
+              </span>
             </button>
             <div class="s4n-mats-collapse-body" id="s4MatsCollapseBody" style="display:none;">
               <div class="s4n-mats-desc">이번 놀이에서 사용된 자료를 한눈에 모아보고 한 번에 다운로드해 보세요.</div>
@@ -5933,7 +6103,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
            우측 고정, ≤1024px(모바일 포함)에서는 하단 고정 버튼 + 바텀시트로 전환(요청 규칙 1-6). -->
       <div class="s4n-float" id="s4Float">
         <div class="s4n-float-collapsed" id="s4FloatCollapsed">
-          <button class="s4n-float-icon-btn" id="s4FloatBtnMat" onclick="toggleS4Float('mat')" title="이번 놀이 자료 구성" aria-label="이번 놀이 자료 구성 보기" aria-expanded="false">
+          <button class="s4n-float-icon-btn" id="s4FloatBtnMat" onclick="toggleS4Float('mat')" title="수업 구성 안내" aria-label="수업 구성 안내 보기" aria-expanded="false">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
             <span class="s4n-float-badge" id="s4FloatMatBadge">3</span>
           </button>
@@ -5948,19 +6118,14 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 
         <div class="s4n-float-panel" id="s4FloatPanel" style="display:none;">
           <div class="s4n-float-head">
-            <div class="s4n-float-tabs">
-              <button class="s4n-float-tab active" id="s4FloatTabMat" onclick="switchS4FloatTab('mat')">이번 놀이 자료 구성</button>
-              <button class="s4n-float-tab" id="s4FloatTabCart" onclick="switchS4FloatTab('cart')">준비물 쇼핑</button>
-              <button class="s4n-float-tab" id="s4FloatTabPrep" onclick="switchS4FloatTab('prep')">내 수업계획</button>
-            </div>
-            <button class="s4n-float-close" onclick="closeS4Float()" aria-label="패널 닫기">✕</button>
+            <div class="s4n-float-head-title" id="s4FloatHeadTitle">이 수업은 이렇게 구성되어 있어요</div>
+            <button class="s4n-float-close" onclick="closeS4Float(true)" aria-label="패널 닫기">✕</button>
           </div>
           <div class="s4n-float-body">
-            <!-- 이번 놀이 자료 구성 — 아이콘+이름+체크만, 패키지 번호·자료 개수·보조문구 없음.
-                 선택/해제는 클릭 즉시 반영되며, 저장·수업계획 등록은 하단 최종 CTA에서만
-                 수행하므로 별도의 "담기" 버튼을 두지 않는다(역할 분리). -->
+            <!-- 현재 수업의 실제 콘텐츠 영역으로 이동하는 목차형 내비게이션 -->
             <div class="s4n-float-pane" id="s4FloatPaneMat">
-              <div id="s4ComboList" class="s4n-pkg-list"></div>
+              <div class="s4n-toc-summary" id="s4FloatTocSummary"></div>
+              <nav class="s4n-toc-list" id="s4FloatTocList" aria-label="수업 구성 목차"></nav>
             </div>
 
             <!-- 준비물 쇼핑 -->
@@ -6020,7 +6185,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
            바텀시트로 재사용(toggleS4Float 공용 호출) -->
       <div class="s4n-mobile-float-bar" id="s4MobileFloatBar">
         <button class="s4n-mobile-float-btn" onclick="toggleS4Float('mat')">
-          <span>📦 자료 보기</span><span class="s4n-float-badge" id="s4FloatMatBadgeMobile">3</span>
+        <span>☷ 구성 안내</span><span class="s4n-float-badge" id="s4FloatMatBadgeMobile">3</span>
         </button>
         <button class="s4n-mobile-float-btn" onclick="toggleS4Float('cart')">🛒 준비물 보기</button>
         <button class="s4n-mobile-float-btn" onclick="toggleS4Float('prep')">📅 내 수업계획</button>
@@ -6030,26 +6195,40 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
            추가 직후에도 화면을 벗어나지 않고, "이어서 준비하기"를 직접 눌렀을 때만
            수업 상세로 이동하게 한다(막다른 화면 문제 해결). -->
       <div class="s4n-final-cta" id="s4FinalCta">
+        <div class="s4n-final-hint" id="s4FinalHint" role="status" aria-live="polite" aria-hidden="true">
+          <span class="s4n-final-hint-spark" aria-hidden="true">✦</span>
+          <span class="s4n-final-hint-text">우리 반에 맞게 수업 내용을 수정해 활용할 수 있어요!</span>
+          <button type="button" class="s4n-final-hint-close" onclick="closeS4FinalHint()" aria-label="수업 내용 수정 안내 닫기">×</button>
+        </div>
         <!-- 추가 전 상태 -->
         <div id="s4FinalCtaBeforeAdd">
-          <div class="s4n-final-cta-title">놀이자료 모음이 완성되었어요</div>
-          <div class="s4n-final-cta-desc">내 수업계획에서 놀이 흐름을 수정하고, 키드키즈 자료를 추가해 실제 수업까지 이어갈 수 있어요.</div>
-          <div class="s4n-final-cta-btns">
-            <button class="s4n-final-btn-primary" onclick="addToMyPlanOnly()">내 수업계획에 추가하기</button>
-            <button class="s4n-final-btn-secondary" id="s4SaveMyboxBtn" onclick="saveToMyboxFromStep4()">MY보관함에 저장하기</button>
+          <div class="s4n-final-cta-layout">
+            <div class="s4n-final-cta-copy">
+              <div class="s4n-final-cta-eyebrow">선택된 놀이 모음 완성</div>
+              <div class="s4n-final-cta-title" id="s4FinalCtaPlayTitle">놀이자료 모음이 완성되었어요</div>
+            </div>
+            <div class="s4n-final-cta-btns">
+              <button class="s4n-final-btn-secondary" id="s4SaveMyboxBtn" onclick="saveToMyboxFromStep4()">MY보관함에 저장하기</button>
+              <button class="s4n-final-btn-primary" onclick="addToMyPlanOnly()">내 수업계획에 추가하기</button>
+            </div>
           </div>
         </div>
         <!-- 추가 후 상태 — 두 가지 다음 행동(이어서 준비하기 / 새 놀이자료 모음 만들기)만
              명확히 제시하고, STEP2로 돌아가는 "추천 놀이 다시 선택"은 노출하지 않는다 -->
         <div id="s4FinalCtaAfterAdd" style="display:none;">
-          <div class="s4n-final-cta-title">내 수업계획에 추가했어요</div>
-          <div class="s4n-final-cta-status-row" id="s4FinalCtaStatusRow"></div>
-          <div class="s4n-final-cta-subnote">흐름·발문 수정 · 키드키즈 자료 추가·교체 · 준비 체크·수업 기록</div>
-          <div class="s4n-final-cta-btns">
-            <button class="s4n-final-btn-primary" onclick="continueToMyPlanDetail()">내 수업계획에서 이어서 준비하기 →</button>
-            <button class="s4n-final-btn-secondary" onclick="goToNewMaterialSet()">새 놀이자료 모음 만들기</button>
+          <div class="s4n-final-cta-layout">
+            <div class="s4n-final-cta-copy">
+              <div class="s4n-final-cta-eyebrow">수업계획 추가 완료</div>
+              <div class="s4n-final-cta-title">내 수업계획에 추가했어요</div>
+              <div class="s4n-final-cta-status-row" id="s4FinalCtaStatusRow"></div>
+              <div class="s4n-final-cta-subnote">흐름·발문 수정 · 키드키즈 자료 추가·교체 · 준비 체크·수업 기록</div>
+            </div>
+            <div class="s4n-final-cta-btns">
+              <button class="s4n-final-btn-secondary" onclick="goToNewMaterialSet()">새 놀이자료 모음 만들기</button>
+              <button class="s4n-final-btn-primary" onclick="continueToMyPlanDetail()">내 수업계획에서 이어서 준비하기 →</button>
+              <button class="s4n-final-btn-ghost" id="s4SaveMyboxBtn2" onclick="saveToMyboxFromStep4()">MY보관함에도 저장하기</button>
+            </div>
           </div>
-          <button class="s4n-final-btn-ghost" id="s4SaveMyboxBtn2" onclick="saveToMyboxFromStep4()">MY보관함에도 저장하기</button>
         </div>
       </div>
     </div>
@@ -6806,7 +6985,7 @@ function setSearch(el,text){
 function getTimeOptionsHtml(age, placeholder){
   var html = '<option value="">' + placeholder + '</option>';
   if(!age) return html;
-  if(['0세','1세','2세'].indexOf(age) !== -1){
+  if(['0세','1세','2세','영아(0~2세)'].indexOf(age) !== -1){
     html += '<option value="5분">5분</option><option value="10분">10분</option><option value="20분">20분</option><option value="40분">40분</option>';
   } else {
     html += '<option value="15분">15분</option><option value="20분">20분</option><option value="40분">40분</option>';
@@ -7153,8 +7332,8 @@ function renderKeywordChips(){
 
   /* 일반 키워드 / AI 추천 키워드 모두 월별 고정 데이터를 연령 보정 없이 그대로 노출한다 */
   var base = (data.base||[]).slice();
-  var ai   = (data.ai||[]).slice();
-  var hasMore = (data.baseMore&&data.baseMore.length) || (data.aiMore&&data.aiMore.length);
+  var ai   = []; /* AI 추천 검색어 노출 제거 — 데이터(_KW_MONTH_DATA.ai)는 유지하되 화면에는 그리지 않는다 */
+  var hasMore = (data.baseMore&&data.baseMore.length);
 
   baseListEl.innerHTML = base.map(function(t){ return _kwChipHtml(t,'base'); }).join('');
   if(ai.length){
@@ -7195,7 +7374,7 @@ renderKeywordChips(); /* 최초 로드 시 기본 키워드 노출 */
    선택지는 그대로 모두 노출하되, 지정된 값 외에는 선택 불가 처리만 한다.
    ══════════════════════════════════════════════════════════════ */
 var demoMode = true;
-var DEMO_SCENARIO = { age:'5세', month:'[9월] 가을', keyword:'가을캠핑' };
+var DEMO_SCENARIO = { age:'유아(3~5세)', month:'[9월] 가을', keyword:'가을캠핑' };
 /* 월 필터 기본값 — 항상 실제 이번 달이 노출되도록 월 번호→옵션값을 매핑해 둔다 */
 var _MAIN_MONTH_OPTION_BY_NUM = {
   1:'[1월] 생활도구', 2:'[2월] 즐거웠던 우리 반', 3:'[3월] 우리 원과 친구',
@@ -7286,11 +7465,6 @@ function toggleKeywordMore(){
       var html=_kwChipHtml(t,'base');
       if(hostsAi) baseListEl.insertAdjacentHTML('beforeend', html);
       else moreBtn.insertAdjacentHTML('beforebegin', html);
-    });
-    (data.aiMore||[]).forEach(function(t){
-      var html=_kwChipHtml(t,'ai');
-      if(hostsAi) moreBtn.insertAdjacentHTML('beforebegin', html);
-      else aiListEl.insertAdjacentHTML('beforeend', html);
     });
     moreBtn.textContent='키워드 접기';
   } else {
@@ -9495,6 +9669,7 @@ function s2CampCatClick(el){
   var idx=parseInt(el.getAttribute('data-idx'),10);
   var m=_S2_CAMP_MATERIALS[idx];
   if(!m) return;
+  _s2CampSelIdx=idx;
   document.querySelectorAll('#s2CampCatGrid .s2camp-catcard').forEach(function(c){ c.classList.remove('on'); });
   el.classList.add('on');
   var root=document.getElementById('s2CampFeature');
@@ -9510,6 +9685,65 @@ function s2CampCatClick(el){
   if(secondary) secondary.textContent=m.label+' 크게 보기';
   var primary=document.getElementById('s2CampPrimaryBtn');
   if(primary) primary.textContent='관련 자료 '+m.count+'개 보기';
+}
+/* "관련 자료 N개 보기" — 현재 선택된 카테고리의 자료를 썸네일·클립명·자료유형만 간단히 팝업으로 나열.
+   ※ 프로토타입 더미 데이터(클립명은 카테고리별 샘플명을 순환해 count만큼 생성) */
+var _S2_CAMP_REL_DATA={
+  bg:{emoji:'🏕️',types:['이미지','영상'],names:['가을 캠핑장 배경','단풍 숲속 캠핑','호숫가 캠핑','저녁 노을 캠핑','별이 쏟아지는 밤하늘','모닥불 앞 풍경']},
+  photo:{emoji:'📸',types:['이미지'],names:['텐트 포토 소품','랜턴 소품','나뭇잎 안경','마시멜로 막대','캠핑 의자','가을 모자']},
+  garland:{emoji:'🎏',types:['이미지','PDF'],names:['단풍잎 가랜드','깃발 가랜드','별 장식','솔방울 장식','전구 장식','낙엽 모빌']},
+  role:{emoji:'🎒',types:['이미지','PDF'],names:['캠핑 음식 소품','텐트 역할 소품','손전등','요리 도구','캠핑 가방','지도와 나침반']},
+  sheet:{emoji:'📝',types:['PDF'],names:['캠핑 준비물 찾기','텐트 색칠하기','낙엽 모양 그리기','캠핑 순서 놀이','미로 찾기','같은 그림 찾기']},
+  home:{emoji:'🏠',types:['PDF','이미지'],names:['가정연계 안내문','가족 캠핑 이야기 나누기','집에서 하는 캠핑 놀이','캠핑 사진 붙이기','가을 산책 미션']}
+};
+var _s2CampSelIdx=0;
+function s2CampOpenRelated(){
+  var m=_S2_CAMP_MATERIALS[_s2CampSelIdx]||_S2_CAMP_MATERIALS[0];
+  var d=_S2_CAMP_REL_DATA[m.key]; if(!d) return;
+  var items='';
+  for(var i=0;i<m.count;i++){
+    var nm=d.names[i%d.names.length]; var round=Math.floor(i/d.names.length);
+    if(round>0) nm+=' '+(round+1);
+    var tp=d.types[i%d.types.length];
+    var thumb=(m.key==='bg'&&i===0)
+      ?'<img src="./image/2back.png" alt="">'
+      :'<span class="s2rel-emoji">'+d.emoji+'</span>';
+    items+='<div class="s2rel-item" role="link" tabindex="0" onclick="s2CampOpenClipDetail(\''+m.key+'\','+i+')" onkeydown="if(event.key===\'Enter\')s2CampOpenClipDetail(\''+m.key+'\','+i+')"><div class="s2rel-thumb">'+thumb+'</div>'+
+      '<div class="s2rel-name">'+_s2Esc(nm)+'</div>'+
+      '<span class="s2rel-type">'+_s2Esc(tp)+'</span></div>';
+  }
+  var ov=document.getElementById('s2RelOverlay');
+  if(!ov){
+    ov=document.createElement('div'); ov.id='s2RelOverlay'; ov.className='s2rel-overlay';
+    ov.onclick=function(e){ if(e.target===ov) s2CampCloseRelated(); };
+    document.body.appendChild(ov);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape') s2CampCloseRelated(); });
+  }
+  ov.innerHTML='<div class="s2rel-modal" role="dialog" aria-modal="true">'+
+    '<div class="s2rel-head"><div class="s2rel-title">'+_s2Esc(m.title)+' · 관련 자료 '+m.count+'개</div>'+
+    '<div class="s2rel-head-right">'+
+      '<button class="s2rel-close" type="button" aria-label="닫기" onclick="s2CampCloseRelated()">✕</button>'+
+      '<button class="s2rel-dl" type="button" onclick="s2CampDownloadAll()">⬇ 관련 자료 모두 다운받기</button>'+
+    '</div></div>'+
+    '<div class="s2rel-grid">'+items+'</div></div>';
+  ov.classList.add('open');
+}
+/* 클립자료 상세페이지로 이동 — clip-detail.html(프로토타입 자리표시 페이지)을 새 탭으로 연다 */
+function s2CampOpenClipDetail(key,i){
+  var m=_S2_CAMP_MATERIALS[_s2CampSelIdx]||_S2_CAMP_MATERIALS[0];
+  var d=_S2_CAMP_REL_DATA[key]; if(!d) return;
+  var nm=d.names[i%d.names.length]; var round=Math.floor(i/d.names.length);
+  if(round>0) nm+=' '+(round+1);
+  var url='./clip-detail.html?name='+encodeURIComponent(nm)+'&type='+encodeURIComponent(d.types[i%d.types.length])+
+    '&cat='+encodeURIComponent(m.label)+'&emoji='+encodeURIComponent(d.emoji);
+  window.open(url,'_blank');
+}
+function s2CampDownloadAll(){
+  var m=_S2_CAMP_MATERIALS[_s2CampSelIdx]||_S2_CAMP_MATERIALS[0];
+  alert('['+m.label+'] 관련 자료 '+m.count+'개를 모두 다운로드합니다. (프로토타입)');
+}
+function s2CampCloseRelated(){
+  var ov=document.getElementById('s2RelOverlay'); if(ov) ov.classList.remove('open');
 }
 /* LIVE PREVIEW — 무음/짧은 자동 재생 느낌만 CSS 트랜지션으로 표현(GIF처럼 무한반복하지 않음) */
 function s2CampReplay(){
@@ -9539,6 +9773,7 @@ function _s2CampRenderBubble(bubbleRow){
   var chat=document.getElementById('s2Chat');
   if(!chat) return;
 
+  _s2CampSelIdx=0;
   var section=document.createElement('div');
   section.className='s2camp-section s2camp-section-blue';
   section.innerHTML=
@@ -9548,7 +9783,6 @@ function _s2CampRenderBubble(bubbleRow){
         '<div><div class="s2camp-section-title">바로 활용할 자료부터 확인해보세요!</div>'+
         '<div class="s2camp-section-desc">많은 선생님들이 수업 준비할 때 가장 먼저 찾는 자료예요.</div></div>'+
       '</div>'+
-      '<button class="s2camp-viewall-btn" type="button">모든 바로 활용 자료 보기 →</button>'+
     '</div>'+
     '<div class="s2camp-feature" id="s2CampFeature">'+
       '<div class="s2camp-feature-preview" id="s2CampPreview" onclick="s2CampReplay()" onmouseenter="s2CampReplay()">'+
@@ -9567,7 +9801,7 @@ function _s2CampRenderBubble(bubbleRow){
         '</div>'+
         '<div class="s2camp-feature-actions">'+
           '<button class="btn btn-ghost" id="s2CampSecondaryBtn" type="button">배경판 크게 보기</button>'+
-          '<button class="btn btn-primary" id="s2CampPrimaryBtn" type="button">관련 자료 12개 보기</button>'+
+          '<button class="btn btn-primary" id="s2CampPrimaryBtn" type="button" onclick="s2CampOpenRelated()">관련 자료 12개 보기</button>'+
         '</div>'+
       '</div>'+
     '</div>'+
@@ -9592,7 +9826,6 @@ function _s2CampRenderBubble(bubbleRow){
         '<div><div class="s2camp-section-title">가을캠핑을 놀이로 더 확장해볼까요?</div>'+
         '<div class="s2camp-section-desc">아이들과 충분히 탐색하고 경험할 수 있는 놀이 영역을 추천했어요.</div></div>'+
       '</div>'+
-      '<button class="s2camp-viewall-btn s2camp-viewall-green" type="button">모든 놀이 아이디어 보기 →</button>'+
     '</div>';
   var listWrap=document.createElement('div');
   listWrap.className='s2tk-list s2tk-list-grid4';
@@ -9763,9 +9996,7 @@ function _s2BuildFinalMsg(){
     '- 수업 주제: '+subject+'\n'+
     '- 선택한 놀이방향: '+directionLabel+'\n'+
     '- 추천 놀이: '+branch+'\n'+
-    '- 연결 영역: '+areas+'\n'+
-    '- 자료유형: '+matTypes+'\n'+
-    '- 추가 요청: '+extra+
+    '- 연결 영역: '+areas+
     '\n\n이 조건으로 자료를 모아볼까요?';
 }
 
@@ -14830,7 +15061,8 @@ function _renderS4TkOtherAreas(){
   if(!others.length){ wrap.innerHTML=''; return; }
   window._s4TkOtherAreaBranches=others;
   var cardsHtml=others.map(function(b,i){
-    return '<button type="button" class="s4n-otherarea-card" onclick="_s4TkGoOtherArea('+i+')">'+
+    var tone=(i%3)+1;
+    return '<button type="button" class="s4n-otherarea-card s4n-otherarea-card--tone'+tone+'" onclick="_s4TkGoOtherArea('+i+')">'+
       '<div class="s4n-otherarea-chip">'+b.directionLabel+'</div>'+
       '<div class="s4n-otherarea-card-title">'+b.title+'</div>'+
       '<div class="s4n-otherarea-card-desc">'+b.desc+'</div>'+
@@ -14910,22 +15142,6 @@ function renderStep4MultiCombo(dataList){
   /* 조건 칩 바 빌드 */
   _buildS4CondBar();
 
-  /* 우측: 이번 놀이 자료 구성 — 3개 항목은 독립 패키지가 아니라 하나의 놀이 패키지 안에
-     포함된 자료 구성이므로, 아이콘+이름+체크만 쓰는 간결한 목록으로 표시한다. 항목 클릭은
-     좌측 놀이 흐름 화면을 다른 화면으로 바꾸지 않고 선택/해제만 토글한다(요청 규칙 7). */
-  var comboList=document.getElementById('s4ComboList');
-  if(comboList){
-    comboList.innerHTML=dataList.map(function(d,i){
-      var meta=_S4_PKG_META[i]||{icon:'📦',label:'자료 구성 '+(i+1)};
-      return '<div class="s4n-pkg-item on" id="s4-combo-item-'+i+'" onclick="toggleS4Combo('+i+')">'+
-        '<span class="s4n-pkg-item-icon">'+meta.icon+'</span>'+
-        '<div class="s4n-pkg-item-body"><div class="s4n-pkg-item-title">'+meta.label+'</div></div>'+
-        '<div class="s4n-pkg-chk on" id="s4-chk-disp-'+i+'">✓</div>'+
-        '<input type="checkbox" id="s4-chk-'+i+'" checked style="display:none">'+
-      '</div>';
-    }).join('');
-  }
-
   /* 좌측 놀이 흐름은 "기본 수업자료"(첫 번째 구성) 화면으로 한 번만 채우고, 이후 항목
      클릭으로는 다시 바뀌지 않는다 */
   showComboDetail(0);
@@ -14933,9 +15149,14 @@ function renderStep4MultiCombo(dataList){
   /* CTA 버튼 초기 텍스트 */
   _syncS4CtaBtn();
   _s4SyncPlanCtaState();
+  _s4MaybeShowFinalHint();
 
   /* 하단 자료 목록: 중복 제거 + 출처 표시 */
   _renderDeduplicatedMaterials(dataList);
+
+  /* STEP 03 최초 진입 시에만 첫 탭을 자동으로 연다. 이후 사용자가 닫거나 탭을 바꾼
+     상태는 같은 화면 안에서 다시 렌더링되더라도 건드리지 않는다. */
+  _s4OpenFloatOnFirstEntry();
 
   /* 장바구니/상품 섹션 초기화 */
   if(typeof renderMallProducts==='function'){_cartItems={};renderMallProducts();}
@@ -14964,7 +15185,9 @@ function _buildS4CondBar(){
   pushChip(s.selectedSubTheme);
   pushChip(s.selectedDirectionLabel);
   (s.selectedActivityAreas||[]).forEach(pushChip);
-  bar.innerHTML=chips.map(function(c){return '<span class="s4n-cond-chip">'+c+'</span>';}).join('');
+  bar.innerHTML=chips.map(function(c,i){
+    return '<span class="s4n-cond-chip s4n-cond-chip--'+(i+1)+'">'+c+'</span>';
+  }).join('');
 }
 
 /* STEP4: 하단 "전체 자료 모아보기" 접기/펼치기 — 우측 패널(패키지 리스트+준비물)이 먼저 보이도록
@@ -14976,6 +15199,8 @@ function toggleS4MatsCollapse(){
   var opening=(body.style.display==='none');
   body.style.display=opening?'':'none';
   if(arrow) arrow.classList.toggle('is-open',opening);
+  var headDl=document.getElementById('s4MatsHeadDl');
+  if(headDl) headDl.style.display=opening?'none':''; /* 펼치면 본문 안의 전체 다운로드 버튼을 쓰므로 바의 버튼은 숨김 */
 }
 
 
@@ -14986,10 +15211,10 @@ function switchMallTab(btn,idx){
   if(typeof renderMallProducts==='function') renderMallProducts();
 }
 
-/* STEP4: 자료 선택 배지 동기화 — 자료 구성 선택/해제는 즉시 반영되며 별도의 "담기"
-   버튼이 없으므로, 캡슐/모바일 배지 카운트만 갱신한다 */
+/* STEP4: 우측 캡슐/모바일 배지 동기화 — 실제 연결 자료 수를 우선 표시하되,
+   아직 자료 집계 전이면 기존 선택 묶음 수를 사용한다. */
 function _syncS4CtaBtn(){
-  var cnt=(window._s4CheckedIdxs||[]).length;
+  var cnt=(typeof window._s4PanelMaterialCount==='number')?window._s4PanelMaterialCount:(window._s4CheckedIdxs||[]).length;
   ['s4FloatMatBadge','s4FloatMatBadgeMobile'].forEach(function(id){
     var el=document.getElementById(id);
     if(el) el.textContent=cnt;
@@ -15127,6 +15352,36 @@ function _s4FindExistingPlanEntry(){
 
 window._s4LastPlanId=null;
 
+/* STEP3 하단 액션 바 안내 말풍선 — 최초 진입 시 자동 노출하고, 사용자가 닫으면 같은
+   브라우저 세션에서는 다시 표시하지 않는다. 다른 화면에는 영향을 주지 않도록 최종 CTA
+   내부 요소만 제어한다. */
+var _S4_FINAL_HINT_SESSION_KEY='ekAiagentS4FinalHintClosed';
+function _s4MaybeShowFinalHint(){
+  var hint=document.getElementById('s4FinalHint');
+  if(!hint) return;
+  var closed=false;
+  try{ closed=sessionStorage.getItem(_S4_FINAL_HINT_SESSION_KEY)==='1'; }catch(e){}
+  if(closed){
+    hint.classList.remove('is-visible');
+    hint.setAttribute('aria-hidden','true');
+    return;
+  }
+  if(window._s4FinalHintTimer) clearTimeout(window._s4FinalHintTimer);
+  window._s4FinalHintTimer=setTimeout(function(){
+    hint.classList.add('is-visible');
+    hint.setAttribute('aria-hidden','false');
+  },260);
+}
+function closeS4FinalHint(){
+  if(window._s4FinalHintTimer){ clearTimeout(window._s4FinalHintTimer); window._s4FinalHintTimer=null; }
+  var hint=document.getElementById('s4FinalHint');
+  if(hint){
+    hint.classList.remove('is-visible');
+    hint.setAttribute('aria-hidden','true');
+  }
+  try{ sessionStorage.setItem(_S4_FINAL_HINT_SESSION_KEY,'1'); }catch(e){}
+}
+
 /* 내 수업계획에 추가하기 — 추가만 수행하고 현재 화면(STEP3)에 그대로 머무른다. 이동은
    사용자가 "이어서 준비하기"를 직접 눌렀을 때만 일어난다(막다른 화면 방지 핵심 규칙).
    중복 판단은 제목이 아니라 검색어+놀이방향+선택 자료 구성 조합(_s4PlanEntryId)으로 한다. */
@@ -15183,6 +15438,8 @@ function goToNewMaterialSet(){
   window._s4FlowArr=[];
   window._s4ComboDataList=[];
   window._s4CheckedIdxs=[];
+  window._s4FloatFirstEntryDone=false;
+  window._s4PanelMaterialCount=0;
   window._s4LastData=null;
   window._s4HomeItem=null;
   window._selectedKeywordText='';
@@ -15292,20 +15549,33 @@ function saveToMyboxFromStep4(){
    - 패널 내부 클릭/스크롤은 열린 상태 유지(바깥 클릭 판정에서 제외)
    - 자료 구성/준비물 쇼핑은 탭 전환으로 하나만 노출 */
 var _s4FloatActiveTab=null;
+window._s4FloatFirstEntryDone=false;
+var _S4_FLOAT_CLOSED_SESSION_KEY='step03-float-nav-closed';
+function _s4OpenFloatOnFirstEntry(){
+  if(window._s4FloatFirstEntryDone) return;
+  window._s4FloatFirstEntryDone=true;
+  try{ if(sessionStorage.getItem(_S4_FLOAT_CLOSED_SESSION_KEY)==='1') return; }catch(e){}
+  var panel=document.getElementById('s4FloatPanel');
+  if(!panel) return;
+  panel.style.display='flex';
+  switchS4FloatTab('mat');
+  if(typeof _s4CartHideHint==='function') _s4CartHideHint();
+}
 function toggleS4Float(tab){
   var panel=document.getElementById('s4FloatPanel');
   if(!panel) return;
   var isOpen=panel.style.display!=='none';
-  if(isOpen && _s4FloatActiveTab===tab){ closeS4Float(); return; }
+  if(isOpen && _s4FloatActiveTab===tab){ closeS4Float(true); return; }
+  try{ sessionStorage.removeItem(_S4_FLOAT_CLOSED_SESSION_KEY); }catch(e){}
   panel.style.display='flex';
   switchS4FloatTab(tab);
   if(typeof _s4CartHideHint==='function'){ clearTimeout(window._s4CartHintTimer); _s4CartHideHint(); }
 }
 /* 자료 구성 / 준비물 쇼핑 / 수업 준비 — 세 영역 중 하나만 노출(요청 규칙 1) */
 var _S4_FLOAT_TABS={
-  mat:{pane:'s4FloatPaneMat',tab:'s4FloatTabMat',btn:'s4FloatBtnMat'},
-  cart:{pane:'s4FloatPaneCart',tab:'s4FloatTabCart',btn:'s4FloatBtnCart'},
-  prep:{pane:'s4FloatPanePrep',tab:'s4FloatTabPrep',btn:'s4FloatBtnPrep'}
+  mat:{pane:'s4FloatPaneMat',btn:'s4FloatBtnMat',title:'이 수업은 이렇게 구성되어 있어요'},
+  cart:{pane:'s4FloatPaneCart',btn:'s4FloatBtnCart',title:'준비물 쇼핑'},
+  prep:{pane:'s4FloatPanePrep',btn:'s4FloatBtnPrep',title:'내 수업계획'}
 };
 function switchS4FloatTab(tab){
   _s4FloatActiveTab=tab;
@@ -15314,16 +15584,123 @@ function switchS4FloatTab(tab){
     var active=key===tab;
     var paneEl=document.getElementById(cfg.pane);
     if(paneEl) paneEl.style.display=active?'block':'none';
-    var tabEl=document.getElementById(cfg.tab);
-    if(tabEl) tabEl.classList.toggle('active',active);
     var btnEl=document.getElementById(cfg.btn);
     if(btnEl){ btnEl.classList.toggle('is-active',active); btnEl.setAttribute('aria-expanded',active?'true':'false'); }
   });
+  var headTitle=document.getElementById('s4FloatHeadTitle');
+  if(headTitle&&_S4_FLOAT_TABS[tab]) headTitle.textContent=_S4_FLOAT_TABS[tab].title;
   if(tab==='prep'){ _s4SyncPlanCtaState(); }
 }
-function closeS4Float(){
+
+var _S4_TOC_ITEMS=[
+  {key:'ai',target:'s4OpsTipBox',icon:'✦',title:'AI 수업요약',desc:'수업의 핵심 배움과 전체 활동 흐름'},
+  {key:'flow',target:'s4FlowList',icon:'☷',title:'수업 진행 흐름',desc:'단계별 활동과 자료 활용 방법'},
+  {key:'finding',target:'s4TodayFinding',icon:'💡',title:'오늘의 발견 · 지식 TIP',desc:'놀이와 연계된 배경지식'},
+  {key:'record',target:'s4HomeSection',icon:'✎',title:'수업 후 기록 예문',desc:'알림장 예문 · 아동 관찰기록'},
+  {key:'materials',target:'s4MaterialsCollection',icon:'▦',title:'전체 활용 자료 모음',desc:'수업에 사용된 자료 한 번에 확인'},
+  {key:'explore',target:'s4OtherAreas',icon:'↗',title:'다른 놀이영역 살펴보기',desc:'다른 놀이 방향도 선택해 보세요'}
+];
+function _s4TocTarget(item){ return item&&item.target?document.getElementById(item.target):null; }
+function _s4TocItemAvailable(item){
+  var target=_s4TocTarget(item);
+  if(!target) return false;
+  if(item.key==='materials') return (window._s4PanelMaterialCount||0)>0;
+  if(item.key==='finding'||item.key==='record'||item.key==='ai'||item.key==='flow'||item.key==='explore') return !!target.innerHTML.trim();
+  return true;
+}
+function _renderS4FloatToc(){
+  var list=document.getElementById('s4FloatTocList');
+  var summaryEl=document.getElementById('s4FloatTocSummary');
+  if(!list) return;
+  var summary=_s4ComputeSummary(window._s4FlowArr||[]);
+  var matCount=(typeof window._s4PanelMaterialCount==='number')?window._s4PanelMaterialCount:_s4GetDeduplicatedMaterials(window._s4ComboDataList||[]).length;
+  if(summaryEl){
+    var parts=[];
+    if(summary.totalMin) parts.push('<strong>총 '+summary.totalMin+'분</strong>');
+    if(matCount) parts.push('활용 자료 '+matCount+'종');
+    summaryEl.innerHTML=parts.join(' <span aria-hidden="true">·</span> ');
+  }
+  var items=_S4_TOC_ITEMS.filter(_s4TocItemAvailable);
+  list.innerHTML=items.map(function(item){
+    return '<button type="button" class="s4n-toc-item" data-s4-toc-key="'+item.key+'" onclick="_s4NavigateToc(\''+item.key+'\')">'+
+      '<span class="s4n-toc-icon" aria-hidden="true">'+item.icon+'</span>'+
+      '<span class="s4n-toc-copy"><span class="s4n-toc-title">'+item.title+'</span><span class="s4n-toc-desc">'+item.desc+'</span></span>'+
+      '<span class="s4n-toc-arrow" aria-hidden="true">›</span>'+ 
+    '</button>';
+  }).join('');
+  _s4InitTocSpy();
+  requestAnimationFrame(_s4UpdateTocActive);
+}
+function _s4SetTocActive(key){
+  document.querySelectorAll('#s4FloatTocList .s4n-toc-item').forEach(function(btn){
+    var active=btn.getAttribute('data-s4-toc-key')===key;
+    btn.classList.toggle('is-active',active);
+    if(active) btn.setAttribute('aria-current','location');
+    else btn.removeAttribute('aria-current');
+  });
+}
+function _s4HighlightTocTarget(target){
+  document.querySelectorAll('.s4n-toc-target-highlight').forEach(function(el){el.classList.remove('s4n-toc-target-highlight');});
+  target.classList.remove('s4n-toc-target-highlight');
+  void target.offsetWidth;
+  target.classList.add('s4n-toc-target-highlight');
+  clearTimeout(window._s4TocHighlightTimer);
+  window._s4TocHighlightTimer=setTimeout(function(){target.classList.remove('s4n-toc-target-highlight');},1450);
+}
+function _s4HighlightAfterScroll(target,expectedTop){
+  var started=performance.now();
+  function waitForScroll(){
+    if(!document.body.contains(target)) return;
+    var near=Math.abs(target.getBoundingClientRect().top-expectedTop)<26;
+    if(near||performance.now()-started>1100){ _s4HighlightTocTarget(target); return; }
+    requestAnimationFrame(waitForScroll);
+  }
+  requestAnimationFrame(waitForScroll);
+}
+function _s4NavigateToc(key){
+  var item=_S4_TOC_ITEMS.find(function(x){return x.key===key;});
+  if(!item) return;
+  var target=_s4TocTarget(item);
+  if(!target||!_s4TocItemAvailable(item)) return;
+  if(key==='materials'){
+    var materialsBody=document.getElementById('s4MatsCollapseBody');
+    var materialsArrow=document.getElementById('s4MatsToggleArrow');
+    if(materialsBody) materialsBody.style.display='block';
+    if(materialsArrow) materialsArrow.classList.add('is-open');
+  }
+  _s4SetTocActive(key);
+  var headerOffset=window.innerWidth<=1024?88:126;
+  var top=target.getBoundingClientRect().top+window.pageYOffset-headerOffset;
+  window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+  _s4HighlightAfterScroll(target,headerOffset);
+  if(window.innerWidth<=1024) closeS4Float();
+}
+function _s4UpdateTocActive(){
+  window._s4TocSpyRaf=null;
+  var step=document.getElementById('step4');
+  if(!step||!step.offsetParent) return;
+  var marker=window.pageYOffset+(window.innerWidth<=1024?110:160);
+  var candidates=_S4_TOC_ITEMS.filter(_s4TocItemAvailable);
+  var active=candidates.length?candidates[0]:null;
+  candidates.forEach(function(item){
+    var target=_s4TocTarget(item);
+    if(target&&target.getBoundingClientRect().top+window.pageYOffset<=marker) active=item;
+  });
+  if(active) _s4SetTocActive(active.key);
+}
+function _s4InitTocSpy(){
+  if(window._s4TocSpyReady) return;
+  window._s4TocSpyReady=true;
+  window.addEventListener('scroll',function(){
+    if(window._s4TocSpyRaf) return;
+    window._s4TocSpyRaf=requestAnimationFrame(_s4UpdateTocActive);
+  },{passive:true});
+  window.addEventListener('resize',_s4UpdateTocActive);
+}
+function closeS4Float(manual){
   var panel=document.getElementById('s4FloatPanel');
   if(panel) panel.style.display='none';
+  if(manual){ try{ sessionStorage.setItem(_S4_FLOAT_CLOSED_SESSION_KEY,'1'); }catch(e){} }
   _s4FloatActiveTab=null;
   ['s4FloatBtnMat','s4FloatBtnCart','s4FloatBtnPrep'].forEach(function(id){
     var b=document.getElementById(id);
@@ -15433,11 +15810,11 @@ document.addEventListener('click',function(e){
   var panel=document.getElementById('s4FloatPanel');
   if(!panel || panel.style.display==='none') return;
   if(e.target.closest('#s4Float') || e.target.closest('#s4MobileFloatBar')) return;
-  closeS4Float();
+  closeS4Float(true);
 });
 /* ESC로 닫기 */
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape') closeS4Float();
+  if(e.key==='Escape') closeS4Float(true);
 });
 
 /* STEP4: 체크박스 토글 (최소 1개 유지) */
@@ -15509,21 +15886,175 @@ function showComboDetail(idx){
     _renderS4FlowList();
     _renderS4HomeSection();
     _renderS4SummaryBar(d, flowArr);
+    var panelMaterials=_s4GetDeduplicatedMaterials(window._s4ComboDataList||[d]);
+    window._s4PanelMaterialCount=panelMaterials.length;
+    _syncS4CtaBtn();
+    /* 하단 고정 CTA에 현재 놀이명과 총 소요 시간을 연결한다. */
+    var finalBarTitle=document.getElementById('s4FinalCtaPlayTitle');
+    if(finalBarTitle){
+      var finalBarSummary=_s4ComputeSummary(flowArr);
+      finalBarTitle.textContent=d.title+(finalBarSummary.totalMin?' (총 '+finalBarSummary.totalMin+'분 과정)':'');
+    }
     _renderS4TodayFinding(d);
     _renderS4TkOtherAreas();
   }
 
-  /* AI 추천 운영 팁 — 전체 흐름 상단에 한 번, 실제 수업 중 안전/진행 관련 팁 */
-  var opsBox=document.getElementById('s4OpsTipBox');
-  if(opsBox){
-    var opsTips=d.opsTips||[];
-    opsBox.innerHTML=opsTips.length?
-      '<div class="s4n-ops-tip-box">'+
-        '<div class="s4n-ops-tip-label">✨ AI 추천 운영 팁</div>'+
-        opsTips.map(function(t){return '<div class="s4n-ops-tip-item">'+t+'</div>';}).join('')+
-      '</div>':'';
+  /* AI 요약 — 현재 선택된 실제 단계 데이터로 전체 흐름 인포그래픽을 다시 만든다. */
+  _renderS4AIOverview(d,window._s4FlowArr||[]);
+  _renderS4FloatToc();
+
+}
+
+/* AI 요약 인포그래픽 — flowItems의 단계 수·단계명·활동명을 그대로 사용한다.
+   이미지 한 장이 아니라 매 렌더링 시 다시 생성되는 데이터 기반 UI다. */
+function _s4AIPlainText(value){
+  return String(value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+}
+function _s4AIShortText(value,maxLen){
+  var text=_s4AIPlainText(value);
+  if(text.length<=maxLen) return text;
+  return text.slice(0,maxLen-1).replace(/[\s,·]+$/,'')+'…';
+}
+/* AI 요약 한 줄 문장 — 단계명을 화살표로 나열하지 않고, 실제 단계의 제목·설명·관찰
+   포인트에서 확인되는 행동과 경험만 조합한다. 근거가 없는 발달 효과는 덧붙이지 않는다. */
+function _s4AIExperienceSummary(d,flowArr){
+  var titleText=_s4AIPlainText(d&&d.title);
+  var source=[d&&d.title,d&&d.subtitle,d&&d.headline,(d&&d.tags||[]).join(' ')].concat(
+    (flowArr||[]).map(function(f){
+      return [f.stepName,f.title,f.desc,f.question,(f.observe||[]).join(' ')].join(' ');
+    })
+  ).map(_s4AIPlainText).join(' ');
+
+  var hasFind=/찾|모으|수집|채집/.test(source);
+  var hasObserve=/관찰|살펴|탐색|특징|돋보기/.test(source);
+  var hasCompare=/비교|분류|공통점|차이점|나누어/.test(source);
+  var hasRecord=/기록|그리|쓰기|관찰지|활동지/.test(source);
+  var hasMake=/만들|꾸미|디자인|구성|완성/.test(source);
+  var hasRole=/역할놀이|역할극|흉내|상황극|역할을 맡|역할로 표현|상상 놀이/.test(source);
+  var hasMove=/신체|동작|움직|율동|몸으로/.test(source);
+  var hasMusic=/음악|노래|리듬|음원/.test(source);
+  var hasGame=/게임|미션|규칙|빙고/.test(source);
+  var hasTalk=/이야기|말하기|말로 표현|소개|대화|생각을 나누/.test(source);
+  var hasSocialTalk=/친구.{0,12}(이야기|소개|의견|생각)|의견을 나누|서로.{0,10}(듣|이야기|소개)/.test(source);
+  var hasCollaboration=/협동|협력|친구들과 함께 (꾸미|만들|정하|구성)|역할을 나누|함께 완성/.test(source);
+  var hasSafety=/안전|위험|약속|수칙/.test(source);
+  var hasEmotion=/감정|마음|기분|공감/.test(source);
+
+  var subject='놀이 주제를';
+  if(/소품/.test(titleText)) subject='캠핑 소품을';
+  else if(/가을|자연물/.test(titleText)&&/가을 자연물|낙엽|열매|나뭇가지/.test(source)) subject='가을 자연물을';
+  else if(/깃발/.test(titleText)) subject='우리 반 깃발을';
+  else if(/국기/.test(titleText)&&/태극기/.test(source)&&/여러 나라.{0,5}국기/.test(source)) subject='태극기와 여러 나라의 국기를';
+  else if(/태극기/.test(titleText)) subject='태극기를';
+  else if(/캠핑장|캠핑 공간/.test(titleText)) subject='캠핑 공간을';
+  else if(/캠핑/.test(titleText)&&hasRole) subject='캠핑 상황을';
+  else if(/친구|이름/.test(titleText)) subject='친구를';
+  else if(hasEmotion) subject='다양한 감정을';
+  else if(hasSafety) subject='안전 상황을';
+
+  var sentence='';
+  if(hasFind&&hasObserve){
+    if(hasCompare&&hasRecord){
+      sentence='아이들이 '+subject+' 직접 찾고 관찰·비교해 특징을 발견한 뒤, 기록으로 표현하며 탐구력과 표현력을 키우는 수업이에요.';
+    }else if(hasCompare){
+      sentence='아이들이 '+subject+' 직접 찾고 관찰·비교하며 스스로 특징과 차이점을 발견하는 탐구 놀이예요.';
+    }else{
+      sentence='아이들이 '+subject+' 직접 찾고 자세히 관찰하며 주변의 특징을 스스로 발견하는 탐구 놀이예요.';
+    }
+  }else if(hasRole){
+    sentence=hasSocialTalk
+      ? '아이들이 '+subject+' 역할로 표현하고 친구와 이야기를 주고받으며 상상력과 의사소통을 경험하는 놀이예요.'
+      : '아이들이 '+subject+' 역할과 상황으로 자유롭게 표현하며 상상력을 펼치는 놀이예요.';
+  }else if(hasMake){
+    if(hasCollaboration){
+      sentence='아이들이 '+subject+' 직접 구상하고 만들며 창의적으로 표현하고, 친구와 함께 완성하며 협력과 소통을 경험하는 수업이에요.';
+    }else if(hasSocialTalk){
+      sentence='아이들이 '+subject+' 직접 구상하고 만들며 창의적으로 표현하고, 친구와 생각을 나누며 소통을 경험하는 수업이에요.';
+    }else{
+      sentence='아이들이 '+subject+' 직접 구상하고 만들며 자신의 생각을 색과 모양으로 표현하는 창의 미술 수업이에요.';
+    }
+  }else if(hasObserve&&hasCompare){
+    sentence='아이들이 '+subject+' 자세히 관찰하고 비교하며 공통점과 차이점을 스스로 발견하는 탐구 수업이에요.';
+  }else if(hasSafety){
+    sentence='아이들이 '+subject+' 살펴보고 놀이 속에서 필요한 약속과 안전한 행동을 익히는 수업이에요.';
+  }else if(hasEmotion){
+    sentence=hasTalk
+      ? '아이들이 '+subject+' 살펴보고 자신의 마음을 말로 표현하며 서로의 감정을 이해하는 놀이예요.'
+      : '아이들이 '+subject+' 다양한 방식으로 표현하며 자신의 마음을 알아가는 놀이예요.';
+  }else if(hasMusic||hasMove){
+    sentence=hasMusic&&hasMove
+      ? '아이들이 음악과 리듬을 몸으로 자유롭게 표현하며 신체 표현과 리듬감을 경험하는 놀이예요.'
+      : '아이들이 몸을 움직여 놀이 주제를 직접 표현하고 다양한 움직임을 경험하는 수업이에요.';
+  }else if(hasGame){
+    sentence='아이들이 놀이 규칙을 이해하고 직접 참여하며 주제의 핵심 내용을 자연스럽게 경험하는 수업이에요.';
+  }else if(hasTalk){
+    sentence='아이들이 '+subject+' 둘러싼 이야기를 듣고 자신의 생각을 말로 표현하며 이해를 넓히는 수업이에요.';
+  }else if(hasObserve){
+    sentence='아이들이 '+subject+' 자세히 살펴보고 눈에 띄는 특징을 자신의 말로 표현하는 관찰 놀이예요.';
+  }else{
+    sentence='아이들이 실제 활동에 참여하며 놀이 주제의 핵심 내용을 직접 경험하는 수업이에요.';
   }
 
+  /* 카드 폭과 모바일 줄바꿈을 고려해 최대 100자로 제한한다. 위 템플릿은 대부분
+     70자 안팎이며, 긴 주제명이 포함되는 경우에만 자연스러운 종결어미를 보존해 줄인다. */
+  if(sentence.length>100){
+    var ending=/놀이예요\.$/.test(sentence)?' 놀이예요.':' 수업이에요.';
+    sentence=sentence.replace(/\s*(수업|놀이)이에요\.$/,'');
+    sentence=sentence.slice(0,100-ending.length).replace(/[\s,·]+$/,'')+ending;
+  }
+  return sentence;
+}
+function _s4AIIconForStep(f){
+  var key=_s4AIPlainText((f.stepName||'')+' '+(f.title||'')).toLowerCase();
+  if(/사진|이미지|그림 자료/.test(key)) return '🖼️';
+  if(/정리|마무리|돌아오/.test(key)) return '🧹';
+  if(/역할/.test(key)) return '🎭';
+  if(/준비|챙기|고르/.test(key)) return '🎒';
+  if(/만들|꾸미|디자인|미술|구성/.test(key)) return '🎨';
+  if(/기록|그리|쓰기|표현/.test(key)) return '📝';
+  if(/비교|분류|나누|특징/.test(key)) return '🔎';
+  if(/찾|모으|수집|채집/.test(key)) return '🧺';
+  if(/관찰|살펴|사진|탐색/.test(key)) return '🔍';
+  if(/이야기|소개|말하기|대화/.test(key)) return '💬';
+  if(/게임|놀이/.test(key)) return '🎲';
+  if(/음악|노래|리듬/.test(key)) return '🎵';
+  if(/신체|동작|움직/.test(key)) return '🏃';
+  var firstMat=(f.materials||[])[0];
+  return firstMat&&firstMat.icon?firstMat.icon:'✨';
+}
+function _renderS4AIOverview(d,flowArr){
+  var wrap=document.getElementById('s4OpsTipBox');
+  if(!wrap) return;
+  flowArr=(flowArr||[]).filter(function(f){
+    return f&&(f.label!=='가정연계')&&(f.step!=='가정연계')&&(f.title||f.stepName||f.desc);
+  });
+  if(!flowArr.length){ wrap.innerHTML=''; return; }
+
+  var sentence=_s4AIExperienceSummary(d,flowArr);
+  var cards=flowArr.map(function(f,idx){
+    var title=_s4AIShortText(f.stepName||f.title||('단계 '+(idx+1)),22);
+    var sourceDesc=(f.title&&_s4AIPlainText(f.title)!==_s4AIPlainText(f.stepName))?f.title:(f.desc||(f.observe||[])[0]||'');
+    var desc=_s4AIShortText(sourceDesc,58);
+    return '<div class="s4n-ai-flow-card s4n-ai-flow-card--'+((idx%5)+1)+'">'+
+      '<div class="s4n-ai-flow-top">'+
+        '<span class="s4n-ai-flow-num">'+(idx+1)+'</span>'+
+        '<span class="s4n-ai-flow-icon" aria-hidden="true">'+_s4AIIconForStep(f)+'</span>'+
+      '</div>'+
+      '<div class="s4n-ai-flow-title">'+_escHtml(title)+'</div>'+
+      (desc?'<div class="s4n-ai-flow-desc">'+_escHtml(desc)+'</div>':'')+
+    '</div>';
+  }).join('');
+
+  wrap.innerHTML='<section class="s4n-ai-overview" aria-label="AI 수업 흐름 요약">'+
+    '<div class="s4n-ai-overview-head">'+
+      '<span class="s4n-ai-overview-mark" aria-hidden="true">✦</span>'+
+      '<div class="s4n-ai-overview-copy">'+
+        '<div class="s4n-ai-overview-label">AI 수업요약</div>'+
+        '<div class="s4n-ai-overview-sentence">'+_escHtml(sentence)+'</div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="s4n-ai-flow-track" style="--ai-step-count:'+flowArr.length+'">'+cards+'</div>'+
+  '</section>';
 }
 
 /* STEP4: 놀이 흐름 카드 렌더 — 1,2,3,4 좌측 번호(단계별 색상)+연결선, 아코디언으로 접지 않고
@@ -15546,23 +16077,14 @@ function _renderS4FlowList(){
     var colorIdx=(fi%4)+1;
     var timeText=f.time||'';
 
-    /* 활용 자료 — 작은 가로형 미니 카드로 목록만 빠르게 훑어볼 수 있게 하고, 큰 썸네일은
-       하단 "이번 놀이 자료 모아보기"에서만 보여준다(요청 규칙 6: 역할 분리) */
+    /* 활용 자료 — 하단 "이번 놀이 자료 모아보기"와 동일한 공통 타일을 재사용한다.
+       단계 내부에서는 STEP 사용 정보만 숨기고 자료 데이터와 미리보기 동작은 유지한다. */
     var mats=f.materials||[];
     var matsHTML='';
     if(mats.length){
-      matsHTML='<div class="s4n-section-title">📎 활용 자료</div>'+
-      '<div class="s4n-mats-mini-row">'+
-        mats.map(function(m){
-          var ic=m.type?m.type.replace(/\s/g,''):'기본';
-          return '<button class="s4n-mat-mini" onclick="event.stopPropagation();openMatPreview(\''+encodeURIComponent(JSON.stringify(m))+'\')">'+
-            '<span class="s4n-mat-mini-thumb ic-'+ic+'">'+(m.icon||'📄')+'</span>'+
-            '<span class="s4n-mat-mini-text">'+
-              '<span class="s4n-mat-mini-title">'+(m.title||'')+'</span>'+
-              '<span class="s4n-mat-mini-type">'+(m.type||'')+'</span>'+
-            '</span>'+
-          '</button>';
-        }).join('')+
+      matsHTML='<div class="s4n-section-title">📎 활용 자료('+mats.length+')</div>'+
+      '<div class="s4n-stage-materials">'+
+        mats.map(function(m){ return _s4MaterialTileHTML(m,{showSteps:false,stopPropagation:true}); }).join('')+
       '</div>';
     }
 
@@ -15573,7 +16095,7 @@ function _renderS4FlowList(){
     /* 관찰 포인트 — 교사가 도움말을 펼치지 않아도 바로 보이는 기본 정보(요청: 단계라벨/
        제목/시간/설명/활용자료와 같은 레벨로 기본 노출) */
     var observeHTML=(f.observe||[]).length?
-      '<div class="s4n-observe-row"><span class="s4n-observe-label">👀 관찰 포인트</span>'+
+      '<div class="s4n-observe-row s4n-observe-row--c'+colorIdx+'"><span class="s4n-observe-label">👀 관찰 포인트:</span>'+
       '<span class="s4n-observe-text">'+f.observe.join(' ')+'</span></div>':'';
 
     /* 교사 도움말 — 수업 전 준비/교사 지원만 최대 2개까지 묶어, 기본 접힘 상태의 토글
@@ -15685,22 +16207,148 @@ function _s4TkGoNoticeWrite(){
   if(typeof goNoticeWrite==='function'){ goNoticeWrite(draftText); return; }
   alert('우리 반 알림장 작성 화면으로 이동합니다.\n지금 본 알림장 예문이 작성 화면의 본문 초기값으로 전달됩니다.\n\n(프로토타입에서는 알림장 작성 화면 연결을 준비 중입니다.)');
 }
-function _renderS4TkFlagHomeSection(wrap){
-  var d=window._s4LastData||{};
+
+window._s4PostRecordTab=window._s4PostRecordTab||'notice';
+window._s4ObservationRecordCache=window._s4ObservationRecordCache||{};
+
+function _s4ObservationRecordKey(d,flowArr){
+  return JSON.stringify({
+    title:(d&&d.title)||'',age:(d&&d.age)||'',tags:(d&&d.tags)||[],
+    flow:(flowArr||[]).map(function(f){
+      return {stepName:f.stepName||'',title:f.title||'',desc:_s4AIPlainText(f.desc||''),observe:f.observe||[]};
+    })
+  });
+}
+
+/* 실제 API가 연결되지 않은 프로토타입용 생성기. 화면에 확정된 활동과 관찰 포인트만
+   바탕으로 가상의 작성 참고 사례를 만들고, 같은 수업 키에서는 캐시를 재사용한다. */
+function _s4BuildObservationRecord(d,flowArr){
+  flowArr=flowArr||[];
+  var cacheKey=_s4ObservationRecordKey(d,flowArr);
+  if(window._s4ObservationRecordCache[cacheKey]) return window._s4ObservationRecordCache[cacheKey];
+  var source=[d&&d.title,d&&d.subtitle,(d&&d.tags||[]).join(' ')].concat(flowArr.map(function(f){
+    return [f.stepName,f.title,_s4AIPlainText(f.desc||''),(f.observe||[]).join(' ')].join(' ');
+  })).join(' ');
+  var hasNature=/가을 자연물|낙엽|열매|나뭇가지|자연물/.test(source);
+  var hasCreate=/만들|꾸미|디자인|그리|색종이|도안|작품|깃발/.test(source);
+  var hasRole=/역할놀이|역할을 맡|상황극|흉내/.test(source);
+  var hasCompare=/비교|분류|공통점|차이점|기준/.test(source);
+  var hasMove=/신체|동작|움직|율동|몸으로/.test(source);
+  var hasMusic=/음악|노래|리듬|음원/.test(source);
+  var hasSafety=/안전|수칙|약속/.test(source);
+  var record;
+
+  if(hasNature){
+    record={
+      observation:'유아가 놀이 중 발견한 자연물을 손에 들고 앞뒤와 가장자리를 여러 방향에서 살펴보는 모습을 보임. 서로 다른 자연물을 나란히 놓고 색, 모양, 크기와 표면의 차이를 손가락으로 가리키며 비교함. 자신이 발견한 특징을 말이나 몸짓으로 설명하고 또래가 찾은 자연물에도 관심을 보임. 이후 관찰한 특징이 드러나도록 기록지에 색과 모양을 구분하여 표현하는 모습을 보임.',
+      meaning:'자연물의 구체적인 특성에 주의를 기울이고 공통점과 차이점을 찾아보는 자연탐구 경험이 나타난 것으로 해석할 수 있음. 관찰한 내용을 언어와 그림으로 다시 표현하는 과정에서 탐구 결과를 조직하고 의사소통하는 경험이 함께 이루어짐.',
+      support:'색과 모양뿐 아니라 촉감, 무게, 냄새처럼 새로운 비교 기준을 발견할 수 있도록 다양한 자연물과 돋보기, 분류 바구니를 제공하고자 함. “어떤 점이 같고 다를까?”, “다른 기준으로 나누면 어떻게 될까?”와 같은 개방형 질문을 사용하고 또래와 발견 내용을 충분히 나눌 시간을 마련할 계획임.'
+    };
+  }else if(hasCreate&&!hasRole){
+    record={
+      observation:'유아가 제시된 자료를 살펴본 뒤 만들고 싶은 대상과 사용할 색, 모양을 스스로 선택하는 모습을 보임. 도안과 꾸미기 재료를 이리저리 놓아 보며 표현 방법을 탐색하고, 만들던 중 처음 계획과 다른 방법을 시도하며 결과를 조정함. 완성한 결과물을 실제 놀이 공간에 놓아 보며 위치와 쓰임을 확인함. 자신의 선택 이유와 표현한 부분을 말로 소개하고 또래의 결과물도 살펴보는 모습을 보임.',
+      meaning:'재료의 특성과 공간의 쓰임을 고려해 표현 방법을 선택하고 수정하는 과정에서 예술적 탐색과 문제해결 경험이 나타난 것으로 볼 수 있음. 완성된 결과에만 머물지 않고 선택 과정을 설명하는 모습은 자신의 생각을 시각적·언어적으로 조직하는 경험과 연결됨.',
+      support:'서로 다른 질감과 결합 방식의 재료를 추가로 제공하여 표현 방법을 확장할 수 있도록 지원하고자 함. “어디에 놓으면 잘 보일까?”, “다른 재료를 사용하면 무엇이 달라질까?”와 같은 질문을 제안하고, 또래의 다양한 표현을 천천히 감상하고 이야기할 수 있는 공간과 시간을 마련할 계획임.'
+    };
+  }else if(hasRole){
+    record={
+      observation:'유아가 놀이 상황에 필요한 역할과 소품을 살펴본 뒤 자신이 맡고 싶은 역할을 선택함. 역할에 맞는 행동을 시도하고 놀이 상황이 달라질 때 말과 몸짓을 사용하여 다음 행동을 이어가는 모습을 보임. 또래의 제안을 듣고 필요한 역할이나 소품을 조정하며 상호작용함. 놀이가 이어지는 동안 경험했던 상황을 떠올려 새로운 장면을 덧붙이고 자신의 생각을 역할로 표현함.',
+      meaning:'실제 경험을 놀이 상황으로 재구성하고 역할에 맞는 언어와 행동을 사용하는 상징놀이 경험이 나타난 것으로 해석할 수 있음. 또래의 제안에 반응하며 놀이 흐름을 함께 조정하는 과정은 의사소통과 사회적 상호작용 경험으로 연결됨.',
+      support:'역할과 상황을 확장할 수 있는 사진 자료와 열린 소품을 제공하고, 유아가 스스로 놀이 장면을 추가할 수 있도록 기다리고자 함. 역할이 한쪽에 집중될 때에는 “다음에는 어떤 사람이 필요할까?”와 같이 질문하여 또래 간 역할 협의와 이야기 확장을 지원할 계획임.'
+    };
+  }else if(hasCompare){
+    record={
+      observation:'유아가 활동 자료를 차례로 살펴보며 눈에 띄는 특징을 가리키고 자신의 말로 설명함. 두 대상을 가까이 놓고 색, 모양, 크기나 쓰임을 기준으로 같은 점과 다른 점을 찾아보는 모습을 보임. 처음 정한 기준으로 나누어 본 뒤 결과가 맞는지 다시 확인하고, 또래가 제안한 다른 기준에도 관심을 보임. 비교한 결과를 그림이나 말로 정리하여 활동 과정에서 발견한 내용을 표현함.',
+      meaning:'대상의 속성을 기준으로 비교하고 분류 결과를 다시 확인하는 과정에서 논리적 탐구와 기준 형성 경험이 나타난 것으로 볼 수 있음. 자신의 기준을 설명하고 다른 기준을 접하는 경험은 생각을 언어로 조직하고 관점을 넓히는 과정과 연결됨.',
+      support:'한 가지 정답보다 여러 기준이 가능함을 경험할 수 있도록 크기, 재질, 쓰임이 다양한 자료와 빈 분류판을 제공하고자 함. “왜 이곳에 놓았을까?”, “친구의 기준으로 다시 나누면 어떻게 될까?”와 같은 질문으로 분류 근거 설명과 또래 간 비교를 지원할 계획임.'
+    };
+  }else if(hasMove||hasMusic){
+    record={
+      observation:'유아가 음악이나 활동 신호에 주의를 기울이고 리듬과 속도의 변화를 몸의 움직임으로 표현함. 익숙한 동작을 반복한 뒤 자신의 움직임을 더하거나 크기와 방향을 바꾸어 시도하는 모습을 보임. 활동 공간과 또래의 움직임을 살피며 부딪히지 않도록 이동 경로를 조정함. 활동이 끝난 뒤 기억에 남는 움직임을 다시 보여 주거나 말로 설명함.',
+      meaning:'소리와 신체 움직임을 연결하고 움직임의 크기·속도·방향을 조절하는 신체운동 및 예술경험이 나타난 것으로 해석할 수 있음. 주변 공간과 또래의 움직임에 반응하는 과정에서 신체 조절과 공동 공간 사용 경험이 함께 이루어짐.',
+      support:'빠르기와 분위기가 다른 음악, 이동 경로를 표시하는 도구를 제공하여 다양한 움직임을 탐색하도록 지원하고자 함. “같은 소리를 다른 움직임으로 표현할 수 있을까?”와 같은 질문을 제안하고, 유아가 만든 동작을 또래와 번갈아 따라 해보는 기회를 마련할 계획임.'
+    };
+  }else if(hasSafety){
+    record={
+      observation:'유아가 제시된 놀이 상황을 살펴보고 안전하거나 주의가 필요한 장면을 구분함. 선택한 이유를 상황 속 행동과 연결하여 설명하고, 필요한 약속을 자신의 말로 표현함. 또래가 제안한 방법을 듣고 자신의 생각과 비교하며 더 안전한 행동을 다시 선택하는 모습을 보임. 이후 유사한 놀이 상황에서 앞서 이야기한 약속을 떠올려 행동에 적용하려고 함.',
+      meaning:'구체적인 상황과 행동의 결과를 연결하여 안전한 선택을 생각해 보는 경험이 나타난 것으로 해석할 수 있음. 자신의 선택 근거를 말하고 또래의 의견을 듣는 과정은 상황 판단과 의사소통 경험으로 이어짐.',
+      support:'교실과 일상에서 실제로 만날 수 있는 다양한 상황 그림을 제공하고 선택의 이유를 충분히 설명하도록 기다리고자 함. “다른 방법은 없을까?”, “이 행동을 하면 다음에는 어떤 일이 생길까?”와 같은 질문으로 안전 행동을 구체적인 상황에 적용하도록 지원할 계획임.'
+    };
+  }else{
+    var firstTitle=_s4AIPlainText((flowArr[0]&&(flowArr[0].title||flowArr[0].stepName))||(d&&d.title)||'활동 자료');
+    record={
+      observation:'유아가 '+firstTitle+' 활동에 관심을 보이며 자료를 가까이에서 살펴봄. 활동 방법을 확인한 뒤 자신이 선택한 방식으로 탐색을 시작하고, 진행 과정에서 눈에 띄는 특징이나 변화에 반응하는 모습을 보임. 궁금한 점이나 발견한 내용을 말과 몸짓으로 표현하고 필요한 경우 또래의 방법도 살펴봄. 활동을 마친 뒤 자신이 시도한 과정과 결과를 다시 확인하며 기억에 남는 부분을 설명함.',
+      meaning:'활동 자료에 주의를 기울이고 스스로 방법을 선택하여 탐색을 이어가는 경험이 나타난 것으로 볼 수 있음. 발견한 내용을 표현하고 과정을 되짚는 모습은 경험을 언어로 조직하는 의사소통 과정과 연결됨.',
+      support:'유아가 관심을 보인 자료를 충분히 반복 탐색할 수 있도록 시간과 공간을 확보하고 관련 자료를 단계적으로 추가하고자 함. “무엇을 발견했어?”, “다음에는 어떤 방법을 시도하고 싶어?”와 같은 질문으로 관찰한 내용과 다음 탐색을 연결하도록 지원할 계획임.'
+    };
+  }
+  window._s4ObservationRecordCache[cacheKey]=record;
+  return record;
+}
+
+function switchS4PostRecordTab(tab){
+  if(tab!=='notice'&&tab!=='observation') return;
+  window._s4PostRecordTab=tab;
+  var wrap=document.getElementById('s4HomeSection');
+  if(!wrap) return;
+  wrap.querySelectorAll('.s4n-postrecord-tab').forEach(function(el){ el.classList.toggle('active',el.getAttribute('data-record-tab')===tab); });
+  wrap.querySelectorAll('.s4n-postrecord-pane').forEach(function(el){ el.classList.toggle('active',el.getAttribute('data-record-pane')===tab); });
+}
+
+function _s4CopyPlainText(text,successMessage){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ _s4ShowToast(successMessage); })
+      .catch(function(){ _s4ShowToast('복사에 실패했어요. 직접 선택해 복사해 주세요.'); });
+  }else{ _s4ShowToast('복사에 실패했어요. 직접 선택해 복사해 주세요.'); }
+}
+function _s4CopyPostRecord(tab){
+  if(tab==='observation'){
+    var r=window._s4ActiveObservationRecord;
+    if(!r) return;
+    var text='[관찰 내용]\n'+r.observation+'\n\n[발달적 의미 및 해석]\n'+r.meaning+'\n\n[교사 지원 방향]\n'+r.support+'\n\n※ AI가 생성한 작성 참고 예문입니다. 실제 아동의 관찰 내용에 맞게 수정해 사용해 주세요.';
+    _s4CopyPlainText(text,'아동 관찰기록 예문을 복사했어요.');
+    return;
+  }
+  var el=document.querySelector('#s4HomeSection .s4n-home-box-text');
+  if(!el) return;
+  var html=el.innerHTML.replace(/<br\s*\/?>/gi,'\n');
+  var temp=document.createElement('div'); temp.innerHTML=html;
+  _s4CopyPlainText(temp.textContent||'','알림장 예문을 복사했어요.');
+}
+
+function _renderS4PostRecordSection(wrap,homeText,options){
+  options=options||{};
+  var active=window._s4PostRecordTab||'notice';
+  var record=_s4BuildObservationRecord(window._s4LastData||{},window._s4FlowArr||[]);
+  window._s4ActiveObservationRecord=record;
+  function activeClass(tab){ return active===tab?' active':''; }
   wrap.innerHTML=
-    '<div class="s4n-home-block">'+
+    '<div class="s4n-home-block s4n-postrecord-block">'+
       '<div class="s4n-home-summary">'+
-        '<span class="s4n-home-summary-icon">📩</span>'+
-        '<div class="s4n-home-summary-text"><strong>알림장 예문</strong><span>오늘 진행한 놀이 내용을 바로 복사해 알림장에 활용해보세요.</span></div>'+
+        '<span class="s4n-home-summary-icon">✎</span>'+
+        '<div class="s4n-home-summary-text"><strong>수업 후 기록 예문</strong><span>알림장과 아동 관찰기록 작성에 활용할 수 있는 참고 예문입니다.</span></div>'+
       '</div>'+
-      '<div class="s4n-home-box">'+
-        '<div class="s4n-home-box-text">'+(d.tkHomeText||'')+'</div>'+
+      '<div class="s4n-postrecord-tabs" role="tablist" aria-label="수업 후 기록 예문 선택">'+
+        '<button class="s4n-postrecord-tab'+activeClass('notice')+'" type="button" role="tab" data-record-tab="notice" onclick="switchS4PostRecordTab(\'notice\')">알림장 예문</button>'+
+        '<button class="s4n-postrecord-tab'+activeClass('observation')+'" type="button" role="tab" data-record-tab="observation" onclick="switchS4PostRecordTab(\'observation\')">활동평가</button>'+
       '</div>'+
-      '<div class="s4n-home-actions">'+
-        '<button class="s4n-home-dl-btn-secondary" onclick="_s4TkCopyHomeText()">예문 복사하기</button>'+
-        '<button class="s4n-home-dl-btn" onclick="_s4TkGoNoticeWrite()">우리 반 알림장으로 바로 작성하기</button>'+
+      '<div class="s4n-postrecord-pane'+activeClass('notice')+'" data-record-pane="notice">'+
+        '<div class="s4n-postrecord-content-head"><div class="s4n-postrecord-content-title">알림장 예문</div><button class="s4n-postrecord-copy" type="button" onclick="_s4CopyPostRecord(\'notice\')">복사하기</button></div>'+
+        '<div class="s4n-home-box"><div class="s4n-home-box-text">'+homeText+'</div></div>'+
+        (options.allowNoticeWrite?'<div class="s4n-postrecord-notice-action"><button class="s4n-home-dl-btn" onclick="_s4TkGoNoticeWrite()">우리 반 알림장으로 바로 작성하기</button></div>':'')+
+      '</div>'+
+      '<div class="s4n-postrecord-pane'+activeClass('observation')+'" data-record-pane="observation">'+
+        '<div class="s4n-postrecord-content-head"><div class="s4n-postrecord-content-title">활동평가</div><button class="s4n-postrecord-copy" type="button" onclick="_s4CopyPostRecord(\'observation\')">전체 복사하기</button></div>'+
+        '<section class="s4n-postrecord-observe-section"><h4>관찰 내용</h4><p>'+_escHtml(record.observation)+'</p></section>'+
+        '<section class="s4n-postrecord-observe-section"><h4>발달적 의미 및 해석</h4><p>'+_escHtml(record.meaning)+'</p></section>'+
+        '<section class="s4n-postrecord-observe-section"><h4>교사 지원 방향</h4><p>'+_escHtml(record.support)+'</p></section>'+
+        '<div class="s4n-postrecord-disclaimer">※ AI가 생성한 작성 참고 예문입니다. 실제 아동의 관찰 내용에 맞게 수정해 사용해 주세요.</div>'+
       '</div>'+
     '</div>';
+}
+function _renderS4TkFlagHomeSection(wrap){
+  var d=window._s4LastData||{};
+  _renderS4PostRecordSection(wrap,d.tkHomeText||'',{allowNoticeWrite:true});
 }
 function _renderS4HomeSection(){
   var wrap=document.getElementById('s4HomeSection');
@@ -15748,17 +16396,7 @@ function _renderS4HomeSection(){
       '"무엇이 달라졌을까?", "어떤 색이 보일까?", "만져보면 어떤 느낌일까?"와 같은 질문을 나누어 주시면 오늘의 탐구 경험이 자연스럽게 이어질 수 있습니다.';
   }
 
-  wrap.innerHTML=
-    '<div class="s4n-home-block">'+
-      '<div class="s4n-home-summary">'+
-        '<span class="s4n-home-summary-icon">🏠</span>'+
-        '<div class="s4n-home-summary-text"><strong>집에서도 이어가요</strong></div>'+
-      '</div>'+
-      '<div class="s4n-home-box">'+
-        '<div class="s4n-home-box-label">📩 집에서 함께 이어가기 예문</div>'+
-        '<div class="s4n-home-box-text">'+homeText+'</div>'+
-      '</div>'+
-    '</div>';
+  _renderS4PostRecordSection(wrap,homeText,{allowNoticeWrite:false});
 }
 
 /* ══ 오늘의 발견 저장 → MY보관함 연동 ══════════════════════════════════════
@@ -15948,8 +16586,8 @@ function _renderS4SummaryBar(d, flowArr){
   var wrap=document.getElementById('s4PrepSummaryBar');
   if(!wrap) return;
   var s=_s4ComputeSummary(flowArr||[]);
-  function item(icon,label,value){
-    return '<div class="s4n-hero-summary-item">'+
+  function item(icon,label,value,tone){
+    return '<div class="s4n-hero-summary-item'+(tone?' s4n-hero-summary-item--'+tone:'')+'">'+
       '<span class="s4n-hero-summary-icon">'+icon+'</span>'+
       '<div class="s4n-hero-summary-text">'+
         '<span class="s4n-hero-summary-label">'+label+'</span>'+
@@ -15957,22 +16595,103 @@ function _renderS4SummaryBar(d, flowArr){
       '</div>'+
     '</div>';
   }
+  var clockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>';
+  var materialIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V6a5 5 0 0 1 10 0v2"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M4 12h16"/></svg>';
+  var prepIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11l2 2 4-4M9 17h6"/></svg>';
   var items=[];
-  if(s.totalMin) items.push(item('⏱','예상 시간','총 '+s.totalMin+'분'));
-  if(s.requiredCount||s.optionalCount) items.push(item('📄','활용 자료',s.requiredCount+'종'));
-  if(d.prepSummary) items.push(item('🧺','핵심 준비물',d.prepSummary));
+  if(s.totalMin) items.push(item(clockIcon,'예상 시간','총 '+s.totalMin+'분 소요','blue'));
+  if(d.prepSummary) items.push(item(prepIcon,'핵심 준비물',_escHtml(d.prepSummary),'yellow'));
   if(!items.length){ wrap.innerHTML=''; return; }
   var divider='<div class="s4n-hero-summary-div"></div>';
   wrap.innerHTML='<div class="s4n-hero-summary-bar">'+items.join(divider)+'</div>';
 }
 
-/* STEP4: 중복 제거 자료 목록 */
-function _renderDeduplicatedMaterials(dataList){
+/* 우측 첫 탭의 수업 기본 정보. 자료 수는 단계 전체에서 중복을 제거한 고유 자료 수이다. */
+function _renderS4FloatOverview(d, flowArr){
+  var wrap=document.getElementById('s4FloatOverview');
+  if(!wrap) return;
+  var s=_s4ComputeSummary(flowArr||[]);
+  var linkedMaterials=_s4GetDeduplicatedMaterials((window._s4ComboDataList||[]).length?window._s4ComboDataList:[d]);
+  var uniqueMaterialCount=linkedMaterials.length;
+  var clockIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>';
+  var materialIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v15H6.5A2.5 2.5 0 0 0 4 19.5V4.5A2.5 2.5 0 0 1 6.5 2Z"/></svg>';
+  var prepIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11l2 2 4-4M9 17h6"/></svg>';
+  var rows=[];
+  function row(icon,label,value){
+    return '<div class="s4n-float-overview-item">'+
+      '<span class="s4n-float-overview-icon">'+icon+'</span>'+
+      '<span class="s4n-float-overview-copy">'+
+        '<span class="s4n-float-overview-label">'+label+'</span>'+
+        '<span class="s4n-float-overview-value">'+value+'</span>'+
+      '</span>'+
+    '</div>';
+  }
+  if(s.totalMin>0) rows.push(row(clockIcon,'예상 수업시간','총 '+s.totalMin+'분'));
+  if(d&&d.prepSummary) rows.push(row(prepIcon,'준비물',_escHtml(d.prepSummary)));
+  wrap.innerHTML=rows.length?'<div class="s4n-float-overview-list">'+rows.join('')+'</div>':'';
+}
+
+/* 우측 첫 탭의 활용 자료 목록 — 하단 자료 모음과 같은 실제 연결 데이터를 사용하고,
+   제목 기준으로 중복을 제거한다. 미리보기는 기존 openMatPreview를 그대로 재사용한다. */
+function _renderS4FloatMaterials(materials){
+  var list=document.getElementById('s4FloatMaterialList');
+  var count=document.getElementById('s4FloatMaterialCount');
+  var more=document.getElementById('s4FloatMaterialMore');
+  if(!list) return;
+  materials=materials||[];
+  if(count) count.textContent=materials.length+'종';
+  if(more) more.style.display=materials.length?'block':'none';
+  if(!materials.length){
+    list.innerHTML='<div class="s4n-float-material-empty">연결된 활용 자료가 없습니다.</div>';
+    return;
+  }
+  list.innerHTML=materials.slice(0,5).map(function(m){
+    return '<button class="s4n-float-material-item" onclick="openMatPreview(\''+encodeURIComponent(JSON.stringify(m))+'\')">'+
+      '<span class="s4n-float-material-thumb">'+(m.icon||'📄')+'</span>'+
+      '<span class="s4n-float-material-copy">'+
+        '<span class="s4n-float-material-name">'+_escHtml(m.title||'자료')+'</span>'+
+        '<span class="s4n-float-material-type">'+_escHtml(m.type||'활용 자료')+'</span>'+
+      '</span>'+
+    '</button>';
+  }).join('');
+}
+
+function scrollToS4FullMaterials(){
+  var body=document.getElementById('s4MatsCollapseBody');
+  var arrow=document.getElementById('s4MatsToggleArrow');
+  var target=document.querySelector('.s4n-mats-collapse-wrap');
+  if(body) body.style.display='block';
+  if(arrow) arrow.classList.add('is-open');
+  closeS4Float();
+  setTimeout(function(){ if(target) target.scrollIntoView({behavior:'smooth',block:'center'}); },40);
+}
+
+/* 공통 자료 카드 — 단계별 활용 자료와 하단 "이번 놀이 자료 모아보기"가 동일한
+   마크업·스타일·미리보기 동작을 공유한다. showSteps만 호출 위치에 따라 다르게 쓴다. */
+function _s4MaterialTileHTML(m,options){
+  options=options||{};
+  var ic=m.type?m.type.replace(/\s/g,''):'기본';
+  var isGame=m.type==='게이미피케이션';
+  var showSteps=options.showSteps!==false;
+  var stepsHTML=(showSteps&&m.stepUsage&&m.stepUsage.length)?
+    '<span class="s4n-mat-tile-steps">'+m.stepUsage.map(function(n){return 'STEP '+n;}).join(' · ')+'</span>':'';
+  var clickLead=options.stopPropagation?'event.stopPropagation();':'';
+  return '<button class="s4n-mat-tile" onclick="'+clickLead+'openMatPreview(\''+encodeURIComponent(JSON.stringify(m))+'\')">'+
+    '<span class="s4n-mat-tile-thumb ic-'+ic+'">'+(m.icon||'📄')+'</span>'+
+    '<span class="s4n-mat-tile-body">'+
+      '<span class="s4n-mat-tile-type">'+(isGame?'게이미피케이션':(m.type||''))+'</span>'+
+      '<span class="s4n-mat-tile-title">'+(m.title||'')+'</span>'+
+      stepsHTML+
+    '</span>'+
+  '</button>';
+}
+
+function _s4GetDeduplicatedMaterials(dataList){
   var seen={};
   var deduped=[];
-  dataList.forEach(function(d,di){
+  (dataList||[]).forEach(function(d){
     (d.materials||[]).forEach(function(m){
-      var key=m.title||m.desc||'';
+      var key=m.id||m.materialId||m.title||m.desc||'';
       if(!key) return;
       if(seen[key]){
         if(seen[key].combos.indexOf(d.title)===-1) seen[key].combos.push(d.title);
@@ -15983,6 +16702,12 @@ function _renderDeduplicatedMaterials(dataList){
       }
     });
   });
+  return deduped;
+}
+
+/* STEP4: 중복 제거 자료 목록 */
+function _renderDeduplicatedMaterials(dataList){
+  var deduped=_s4GetDeduplicatedMaterials(dataList);
 
   /* 자료별 활용 STEP 계산 — 화면에 실제로 번호가 매겨진 흐름(window._s4FlowArr, "가정연계"
      제외 후 1,2,3,4로 번호 매김)을 기준으로 자료 제목이 등장하는 단계만 골라 보조 정보로
@@ -16008,20 +16733,7 @@ function _renderDeduplicatedMaterials(dataList){
   /* 빠른 훑어보기/일괄 다운로드 목적의 영역 — 썸네일·자료유형·제목만 노출(설명·태그·
      상태 배지·미리보기 아이콘 등은 생략해 정보 밀도를 낮춘다). STEP 사용 정보는 아주
      작은 보조 텍스트로만 덧붙인다(요청 규칙 6: 강하게 강조하지 않음). */
-  fg.innerHTML=deduped.map(function(m){
-    var ic=m.type?m.type.replace(/\s/g,''):'기본';
-    var isGame=m.type==='게이미피케이션';
-    var stepsHTML=(m.stepUsage&&m.stepUsage.length)?
-      '<span class="s4n-mat-tile-steps">'+m.stepUsage.map(function(n){return 'STEP '+n;}).join(' · ')+'</span>':'';
-    return '<button class="s4n-mat-tile" onclick="openMatPreview(\''+encodeURIComponent(JSON.stringify(m))+'\')">'+
-      '<span class="s4n-mat-tile-thumb ic-'+ic+'">'+(m.icon||'📄')+'</span>'+
-      '<span class="s4n-mat-tile-body">'+
-        '<span class="s4n-mat-tile-type">'+(isGame?'게이미피케이션':m.type)+'</span>'+
-        '<span class="s4n-mat-tile-title">'+m.title+'</span>'+
-        stepsHTML+
-      '</span>'+
-    '</button>';
-  }).join('');
+  fg.innerHTML=deduped.map(function(m){ return _s4MaterialTileHTML(m,{showSteps:true}); }).join('');
 }
 
 /* ── [추천 패키지 카드 정보 구조 재정리] STEP03 추천 리스트 렌더링 ── */
