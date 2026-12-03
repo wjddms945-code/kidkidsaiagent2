@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>키드키즈 AI — 영유아 수업 자료 추천 서비스</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@700;800&family=Jua&display=swap" rel="stylesheet"/>
 <style>
 :root {
   --primary: #3aaee0;
@@ -40,6 +40,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .point-badge{display:flex;align-items:center;gap:6px;background:var(--primary-light);border:1px solid rgba(58,174,224,0.28);border-radius:100px;padding:7px 16px;font-size:13px;font-weight:700;color:var(--primary-dark);}
 .btn-login{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border:none;border-radius:10px;padding:9px 22px;color:white;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s;font-family:inherit;box-shadow:0 4px 12px rgba(58,174,224,0.3);}
 .btn-login:hover{opacity:.85;}
+.btn-admin{background:#fff;border:1.5px solid var(--primary);border-radius:10px;padding:8px 18px;color:var(--primary-dark);font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,color .2s;font-family:inherit;}
+.btn-admin:hover{background:var(--primary);color:#fff;}
 
 /* VIEWS */
 #view-main{display:block;}
@@ -48,6 +50,64 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 #view-mybox{display:none;}
 #view-schedule{display:none;}
 #view-execute{display:none;}
+
+/* ══ 콘텐츠마켓 (최종안) CSS ══ */
+.kf a{color:#1479AD}.kf a:hover{color:#0E5F88}
+.kf{container-type:inline-size}
+.kf-scroll{scrollbar-width:none}
+.kf-scroll::-webkit-scrollbar{display:none}
+@container (max-width: 760px){
+  .kf .kf-gnb,.kf .kf-search,.kf .kf-sell,.kf .kf-hidem{display:none !important}
+  .kf .kf-searchico{display:inline-flex !important}
+  .kf .kf-pad{padding-left:16px !important;padding-right:16px !important}
+  .kf .kf-hero{padding-top:14px !important;padding-bottom:18px !important}
+  .kf .kf-banner{flex:0 0 86% !important;height:220px !important}
+  .kf .kf-bannertitle{font-size:26px !important}
+  .kf .kf-cats{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:14px 6px !important}
+  .kf .kf-new{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px 8px !important}
+  .kf .kf-ctitle{font-size:15px !important;left:8px !important;right:8px !important;bottom:10px !important}
+  .kf .kf-poster{flex:0 0 132px !important}
+  .kf .kf-ptitle{font-size:16px !important}
+  .kf .kf-tool{flex:0 0 150px !important}
+  .kf .kf-sec{font-size:19px !important}
+}
+
+
+/* ══ 콘텐츠 상세 CSS ══ */
+.kd a{color:#1479AD}.kd a:hover{color:#0E5F88}
+.kd{container-type:inline-size}
+.kd-scroll{scrollbar-width:none}
+.kd-scroll::-webkit-scrollbar{display:none}
+@container (max-width: 760px){
+  .kd .kd-gnb,.kd .kd-search,.kd .kd-sell,.kd .kd-hidem,.kd .kd-deskbuy{display:none !important}
+  .kd .kd-searchico{display:inline-flex !important}
+  .kd .kd-pad{padding-left:16px !important;padding-right:16px !important}
+  .kd .kd-cover{max-width:260px !important;margin:0 auto !important}
+  .kd .kd-panel{position:static !important;padding:20px !important}
+  .kd .kd-h1{font-size:24px !important}
+  .kd .kd-tabs{top:114px !important}
+  .kd .kd-mats{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .kd .kd-poster{flex:0 0 132px !important}
+  .kd .kd-ptitle{font-size:16px !important}
+  .kd .kd-buybar{display:flex !important}
+}
+#view-content-detail{display:none;}
+
+/* 콘텐츠마켓: 호버 오버레이 + 장바구니 */
+.kf-thumb{position:relative;}
+.kf-ov{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(15,30,45,.58);opacity:0;pointer-events:none;transition:opacity .18s;border-radius:inherit;}
+.kf-thumb:hover .kf-ov,.kf-thumb:focus-within .kf-ov{opacity:1;pointer-events:auto;}
+.kf-ov button{width:72%;max-width:130px;height:36px;border-radius:10px;border:0;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .12s,background .15s;}
+.kf-ov button:hover{transform:translateY(-1px);}
+.kf-ov .ov-view{background:#fff;color:#1a2e40;}
+.kf-ov .ov-add{background:#1479AD;color:#fff;}
+.kf-ov .ov-add.in{background:#0F766E;}
+@media (hover:none){.kf-ov{opacity:1;background:linear-gradient(to top,rgba(15,30,45,.5),transparent 55%);justify-content:flex-end;flex-direction:row;padding-bottom:10px;gap:6px;pointer-events:auto;}.kf-ov button{width:auto;flex:1;max-width:none;margin:0 4px;height:32px;font-size:12px;}}
+.cart-btn{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid rgba(58,174,224,0.28);background:var(--white);color:var(--primary-dark);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .18s;}
+.cart-btn:hover{background:var(--primary-light);}
+.cart-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#DC2626;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center;font-family:'Plus Jakarta Sans',sans-serif;}
+.cart-btn.bump{animation:cartBump .35s;}
+@keyframes cartBump{40%{transform:scale(1.18);}}
 
 /* ══ 자료실 CSS ═══════════════════════════════════════ */
 :root{--gold:#f59e0b;--silver:#94a3b8;--bronze:#cd7c3a;}
@@ -1952,7 +2012,22 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .sb-menu-item.active .sb-icon{background:rgba(58,174,224,0.18);}
 .sb-menu-text{flex:1;line-height:1.3;}
 .sb-phase{font-size:11px;font-weight:500;margin-left:4px;}
-#sb-schedule .sb-menu-text,#sb-archive .sb-menu-text,#sb-create .sb-menu-text{color:var(--gray-400);opacity:.7;}
+#sb-schedule .sb-menu-text,#sb-create .sb-menu-text{color:var(--gray-400);opacity:.7;}
+#sb-archive .sb-menu-text{color:var(--gray-600);}
+.sb-shine{
+  font-weight:800;
+  background:linear-gradient(100deg,#3aaee0 0%,#6dd5ed 20%,#a78bfa 40%,#f472b6 55%,#fbbf24 70%,#3aaee0 100%);
+  background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  animation:sbShine 3s linear infinite;
+}
+#sb-archive .sb-phase{color:var(--primary-dark);}
+@keyframes sbShine{
+  0%{background-position:0% 50%;}
+  100%{background-position:-250% 50%;}
+}
+@media (prefers-reduced-motion:reduce){.sb-shine{animation:none;}}
 .sb-menu-sub{display:block;font-size:10px;font-weight:400;color:var(--gray-400);margin-top:1px;}
 .sb-badge{
   background:linear-gradient(135deg,var(--primary),#6dd5ed);
@@ -5298,6 +5373,14 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 }
 .mat-preview-btn:hover{ opacity:.85; }
 
+/* STEP 03 AI 결과 평가 — 수업자료 활용·다운로드와 독립적인 선택형 피드백 */
+.s4-feedback{margin:28px 0 34px;padding:24px 26px;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:var(--shadow-sm)}
+.s4-feedback-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.s4-feedback-title{font-size:18px;font-weight:900;color:var(--gray-800);line-height:1.4}.s4-feedback-sub{margin-top:5px;font-size:12px;color:var(--gray-500)}
+.s4-feedback-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.s4-feedback-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:145px;padding:11px 18px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--gray-700);font-size:13px;font-weight:800;font-family:inherit;cursor:pointer;transition:.15s}.s4-feedback-btn:hover,.s4-feedback-btn.is-selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark)}.s4-feedback-btn.negative:hover,.s4-feedback-btn.negative.is-selected{border-color:#ef9a9a;background:#fff4f4;color:#b33f49}
+.s4-feedback-detail{margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}.s4-feedback-detail-title{margin-bottom:10px;font-size:13px;font-weight:800;color:var(--gray-700)}.s4-feedback-reasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.s4-feedback-reason{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--gray-50);font-size:12px;color:var(--gray-700);cursor:pointer}.s4-feedback-reason:has(input:checked){border-color:var(--primary);background:var(--primary-light);color:var(--primary-dark)}.s4-feedback-reason input{margin-top:2px;accent-color:var(--primary)}
+.s4-feedback-opinion{width:100%;min-height:86px;margin-top:12px;padding:11px 13px;border:1px solid var(--border);border-radius:9px;resize:vertical;font:inherit;font-size:12.5px;color:var(--gray-800);outline:none}.s4-feedback-opinion:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(58,174,224,.1)}.s4-feedback-detail-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.s4-feedback-cancel,.s4-feedback-submit{padding:9px 15px;border-radius:8px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}.s4-feedback-cancel{border:1px solid var(--border);background:#fff;color:var(--gray-600)}.s4-feedback-submit{border:1px solid var(--primary);background:var(--primary);color:#fff}.s4-feedback-submit:disabled{opacity:.45;cursor:not-allowed}
+.s4-feedback-done{display:flex;align-items:center;gap:12px;margin-top:17px;padding:14px;border-radius:11px;background:#f1fbf7;border:1px solid #c9eadb}.s4-feedback-done-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#dff5e9;color:#138153;font-weight:900}.s4-feedback-done b{display:block;color:#176444;font-size:13px}.s4-feedback-done span{display:block;margin-top:2px;color:#5e7d70;font-size:11.5px}.s4-feedback-edit{margin-left:auto;padding:6px 9px;border:0;background:transparent;color:var(--primary-dark);font-size:11px;font-weight:800;cursor:pointer}
+@media(max-width:700px){.s4-feedback{padding:20px 17px}.s4-feedback-reasons{grid-template-columns:1fr}.s4-feedback-btn{flex:1 1 130px}.s4-feedback-done{align-items:flex-start}.s4-feedback-edit{white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -5342,9 +5425,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
     <div class="sb-section-label">자료</div>
 
     <button class="sb-menu-item" id="sb-archive" onclick="sbNav('archive')">
-      <div class="sb-icon">🗂️</div>
+      <div class="sb-icon">🛍️</div>
       <div class="sb-menu-text">
-        함께하는 자료실<span class="sb-phase">(2차)</span>
+        <span class="sb-shine">콘텐츠마켓</span><span class="sb-phase">(2차)</span>
         <span class="sb-menu-sub">내부 자료 기반 놀이자료 모음</span>
       </div>
     </button>
@@ -5398,7 +5481,12 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
   </div>
   <div class="top-bar-right">
     <div class="point-badge">⚡ <span id="pointDisplay">1,240</span> P</div>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="장바구니" title="장바구니" onclick="mkCartOpen()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 7H6"/></svg>
+      <span class="cart-count" id="cartCount" style="display:none">0</span>
+    </button>
     <button class="btn-login">로그인</button>
+    <button class="btn-admin" type="button" onclick="window.open('./admin-prototype.html','_blank')">관리자</button>
   </div>
 </header>
 
@@ -5727,117 +5815,684 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
   </div>
 </div>
 
-<!-- ════ ARCHIVE VIEW ════════════════════════════════ -->
+<!-- ════ ARCHIVE VIEW (콘텐츠마켓) ════════════════════════════════ -->
 <div id="view-archive">
 
-  <!-- 자료실 서브헤더 -->
+  <!-- 콘텐츠마켓 서브헤더 -->
   <div class="arch-topbar">
     <div class="arch-topbar-left">
       <button class="arch-back-btn" onclick="showMain()">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         메인으로
       </button>
-      <div class="arch-page-title">
-        🗂️ 함께하는 자료실
-        <span class="arch-page-badge" id="archMonthBadge">3월 기준</span>
-      </div>
+      <div class="arch-page-title">🛍️ 콘텐츠마켓</div>
     </div>
     <div class="arch-search-filter">
-      <select class="arch-flt" id="afMonth" onchange="archFilter()">
-        <option value="">📅 월 전체</option>
-        <option value="1월">1월</option><option value="2월">2월</option>
-        <option value="3월" selected>3월</option><option value="4월">4월</option>
-        <option value="5월">5월</option><option value="6월">6월</option>
-        <option value="7월">7월</option><option value="8월">8월</option>
-        <option value="9월">9월</option><option value="10월">10월</option>
-        <option value="11월">11월</option><option value="12월">12월</option>
-      </select>
-      <select class="arch-flt" id="afAge" onchange="archFilter()">
-        <option value="">👶 연령 전체</option>
-        <option value="3세">3세</option><option value="4세">4세</option>
-        <option value="5세">5세</option><option value="6세">6세</option>
-        <option value="7세">7세</option><option value="혼합">혼합연령</option>
-      </select>
-      <select class="arch-flt" id="afTime" onchange="archFilter()">
-        <option value="">⏱ 시간 전체</option>
-        <option value="30분">30분</option>
-        <option value="40분">40분</option>
-        <option value="1시간">1시간</option>
-      </select>
       <div class="arch-search-inner">
         <svg class="arch-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input class="arch-search-input" id="afSearch" placeholder="패키지 검색..." oninput="archFilter()"/>
+        <input class="arch-search-input" placeholder="수업·도구·선생님 검색"/>
       </div>
     </div>
   </div>
 
-  <div class="arch-body">
+<div class="kf" style="width: 100%; background: #F6FAFD; font-family: 'Noto Sans KR', sans-serif; color: #1a2e40; display: flex; flex-direction: column">
 
-    <!-- 활성 필터 표시 -->
-    <div class="active-flt-row" id="archActiveFlt" style="display:none"></div>
 
-    <!-- ① 인기 TOP 슬라이더 -->
-    <section class="rank-section">
-      <div class="sec-hd">
-        <div class="sec-ttl">
-          <div class="sec-ttl-dot"></div>
-          🏆 이달 많이 찾는 놀이자료 모음
-          <span class="sec-sub-lbl">검색 빈도 기준</span>
-        </div>
-        <button class="sec-more-btn">전체보기 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+  <section class="kf-hero" aria-label="에디터 추천" style="background: #FFFFFF; padding: 28px 0 32px">
+    <div class="kf-pad" style="max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; flex-direction: column; gap: 16px">
+      <div class="kf-scroll" style="display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory">
+        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #CFEFFC; color: #0E4A66; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box">
+          <div style="position: absolute; right: -60px; top: -50px; width: 240px; height: 240px; border-radius: 50%; background: #9ADCF6"></div>
+          <div style="position: absolute; right: 60px; top: 120px; width: 90px; height: 90px; border-radius: 24px; transform: rotate(18deg); background: #FFFFFF"></div>
+          <span style="position: relative; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #FFFFFF; color: #1a2e40">에디터 추천</span>
+          <strong class="kf-bannertitle" style="position: relative; margin-top: 12px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.2">새학기 첫 주,<br>이 수업이면 충분해요</strong>
+          <span style="position: relative; margin-top: 10px; font-size: 14px; font-weight: 500">적응기 수업계획서 묶음 · 이수연 선생님</span>
+        </a>
+        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #CFF5E3; color: #0F5132; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box">
+          <div style="position: absolute; right: -60px; top: -50px; width: 240px; height: 240px; border-radius: 50%; background: #94E3BF"></div>
+          <div style="position: absolute; right: 60px; top: 120px; width: 90px; height: 90px; border-radius: 24px; transform: rotate(18deg); background: #FFFFFF"></div>
+          <span style="position: relative; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #FFFFFF; color: #1a2e40">이번 주 급상승</span>
+          <strong class="kf-bannertitle" style="position: relative; margin-top: 12px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.2">씨앗 하나로<br>4주 텃밭 프로젝트</strong>
+          <span style="position: relative; margin-top: 10px; font-size: 14px; font-weight: 500">AI로 만들고 선생님이 다듬은 수업 · 오세린 선생님</span>
+        </a>
+        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #FFF1B8; color: #6B4E00; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box">
+          <div style="position: absolute; right: -60px; top: -50px; width: 240px; height: 240px; border-radius: 50%; background: #FFE066"></div>
+          <div style="position: absolute; right: 60px; top: 120px; width: 90px; height: 90px; border-radius: 24px; transform: rotate(18deg); background: #FFFFFF"></div>
+          <span style="position: relative; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #FFFFFF; color: #1a2e40">무료 공개</span>
+          <strong class="kf-bannertitle" style="position: relative; margin-top: 12px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.2">우리 반 이름표<br>도안 12종</strong>
+          <span style="position: relative; margin-top: 10px; font-size: 14px; font-weight: 500">내려받아 바로 출력 · 박준호 선생님</span>
+        </a>
       </div>
-      <div class="rank-slider-outer" id="archRankOuter">
-        <div class="rank-slider-track" id="archRankTrack"></div>
+      <div style="display: flex; justify-content: center; gap: 6px" aria-hidden="true">
+        <span style="width: 22px; height: 6px; border-radius: 3px; background: #1a2e40"></span>
+        <span style="width: 6px; height: 6px; border-radius: 3px; background: #CBD5E1"></span>
+        <span style="width: 6px; height: 6px; border-radius: 3px; background: #CBD5E1"></span>
+        <span style="width: 6px; height: 6px; border-radius: 3px; background: #CBD5E1"></span>
+      </div>
+    </div>
+  </section>
+
+  <main class="kf-pad" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 36px 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 48px">
+
+    <nav aria-label="자료 카테고리" class="kf-cats" style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px">
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1a2e40; padding: 6px 0">
+        <span style="width: 60px; height: 60px; border-radius: 18px; background: #EFF9FF; color: #0E5F88; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 700; text-align: center">수업계획서</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1a2e40; padding: 6px 0">
+        <span style="width: 60px; height: 60px; border-radius: 18px; background: #F0FDF4; color: #15803D; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9l2 2 4-4M9 15h6"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 700; text-align: center">활동지</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1a2e40; padding: 6px 0">
+        <span style="width: 60px; height: 60px; border-radius: 18px; background: #FFF8EE; color: #B45309; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20l4-14 4 14M8 14h4M17 4v16M14 8h6"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 700; text-align: center">교구 도안</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1a2e40; padding: 6px 0">
+        <span style="width: 60px; height: 60px; border-radius: 18px; background: #F5F3FF; color: #6D28D9; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 700; text-align: center">환경구성</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1a2e40; padding: 6px 0">
+        <span style="width: 60px; height: 60px; border-radius: 18px; background: #FFF1F2; color: #BE123C; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4M10 8.5v4l3.5-2z"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 700; text-align: center">게임·PPT</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1a2e40; padding: 6px 0">
+        <span style="width: 60px; height: 60px; border-radius: 18px; background: #F0F9FF; color: #0369A1; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 700; text-align: center">알림장 예시</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1a2e40; padding: 6px 0">
+        <span style="width: 60px; height: 60px; border-radius: 18px; background: #FEFCE8; color: #854D0E; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 700; text-align: center">노래·율동</span>
+      </a>
+      <a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: #1a2e40; padding: 6px 0">
+        <span style="width: 60px; height: 60px; border-radius: 18px; background: #ECFDF5; color: #0F766E; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v9H4zM2 8h20v4H2zM12 8v13M12 8C10 4 6 4 7 7M12 8c2-4 6-4 5-1"></path></svg></span>
+        <span style="font-size: 13px; font-weight: 700; text-align: center">무료 자료</span>
+      </a>
+    </nav>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+      <section aria-labelledby="kf-rank" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 20px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 id="kf-rank" class="kf-sec" style="margin: 0; font-size: 20px; font-weight: 900">실시간 랭킹</h2>
+          <a href="#" style="font-size: 13px; font-weight: 500; color: #64748B; text-decoration: none">전체보기</a>
+        </div>
+        <div role="tablist" style="display: flex; gap: 6px">
+          <button role="tab" aria-selected="true" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #1a2e40; color: #FFFFFF; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">전체</button>
+          <button role="tab" aria-selected="false" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #F1F5F9; color: #475569; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">수업계획서</button>
+          <button role="tab" aria-selected="false" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #F1F5F9; color: #475569; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">수업도구</button>
+        </div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+          <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: #1a2e40; border-top: 1px solid #F1F5F9">
+            <span style="flex: 0 0 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: #1479AD">1</span>
+            <span style="flex: 0 0 44px; height: 58px; border-radius: 8px; overflow: hidden; position: relative; background: #CFF5E3"><span style="position: absolute; width: 40px; height: 40px; border-radius: 50%; right: -12px; top: -10px; background: #94E3BF"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">봄 씨앗 관찰 수업</strong><span style="font-size: 12px; color: #64748B">박준호 선생님 · 7세</span></span>
+            <span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #B45309">80P</span>
+          </a></li>
+          <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: #1a2e40; border-top: 1px solid #F1F5F9">
+            <span style="flex: 0 0 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: #1479AD">2</span>
+            <span style="flex: 0 0 44px; height: 58px; border-radius: 8px; overflow: hidden; position: relative; background: #CFEFFC"><span style="position: absolute; width: 40px; height: 40px; border-radius: 50%; right: -12px; top: -10px; background: #9ADCF6"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">새학기 친구 사귀기</strong><span style="font-size: 12px; color: #64748B">이수연 선생님 · 5세</span></span>
+            <span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #B45309">50P</span>
+          </a></li>
+          <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: #1a2e40; border-top: 1px solid #F1F5F9">
+            <span style="flex: 0 0 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: #1479AD">3</span>
+            <span style="flex: 0 0 44px; height: 58px; border-radius: 8px; overflow: hidden; position: relative; background: #FFF1B8"><span style="position: absolute; width: 40px; height: 40px; border-radius: 50%; right: -12px; top: -10px; background: #FFE066"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">나비 한살이 탐구 4차시</strong><span style="font-size: 12px; color: #64748B">김도윤 선생님 · 7세</span></span>
+            <span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #B45309">120P</span>
+          </a></li>
+          <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: #1a2e40; border-top: 1px solid #F1F5F9">
+            <span style="flex: 0 0 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: #94A3B8">4</span>
+            <span style="flex: 0 0 44px; height: 58px; border-radius: 8px; overflow: hidden; position: relative; background: #1a2e40"><span style="position: absolute; width: 40px; height: 40px; border-radius: 50%; right: -12px; top: -10px; background: #2D4A63"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">감정 날씨 카드</strong><span style="font-size: 12px; color: #64748B">한지민 선생님 · 4세</span></span>
+            <span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #B45309">40P</span>
+          </a></li>
+          <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: #1a2e40; border-top: 1px solid #F1F5F9">
+            <span style="flex: 0 0 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: #94A3B8">5</span>
+            <span style="flex: 0 0 44px; height: 58px; border-radius: 8px; overflow: hidden; position: relative; background: #FFD0C7"><span style="position: absolute; width: 40px; height: 40px; border-radius: 50%; right: -12px; top: -10px; background: #FF9F8C"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">이름표 꾸미기 도안 12종</strong><span style="font-size: 12px; color: #64748B">박준호 선생님 · 4세</span></span>
+            <span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #0F766E">무료</span>
+          </a></li>
+          <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: #1a2e40; border-top: 1px solid #F1F5F9">
+            <span style="flex: 0 0 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: #94A3B8">6</span>
+            <span style="flex: 0 0 44px; height: 58px; border-radius: 8px; overflow: hidden; position: relative; background: #FFE0CC"><span style="position: absolute; width: 40px; height: 40px; border-radius: 50%; right: -12px; top: -10px; background: #FFBF99"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">협동 미션 신체놀이</strong><span style="font-size: 12px; color: #64748B">윤채원 선생님 · 6세</span></span>
+            <span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #B45309">50P</span>
+          </a></li>
+          <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: #1a2e40; border-top: 1px solid #F1F5F9">
+            <span style="flex: 0 0 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: #94A3B8">7</span>
+            <span style="flex: 0 0 44px; height: 58px; border-radius: 8px; overflow: hidden; position: relative; background: #CFF5E3"><span style="position: absolute; width: 40px; height: 40px; border-radius: 50%; right: -12px; top: -10px; background: #94E3BF"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">텃밭 프로젝트 4주</strong><span style="font-size: 12px; color: #64748B">오세린 선생님 · 6세</span></span>
+            <span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #B45309">150P</span>
+          </a></li>
+          <li><a href="#" style="display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: #1a2e40; border-top: 1px solid #F1F5F9">
+            <span style="flex: 0 0 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; text-align: center; color: #94A3B8">8</span>
+            <span style="flex: 0 0 44px; height: 58px; border-radius: 8px; overflow: hidden; position: relative; background: #E6DEFF"><span style="position: absolute; width: 40px; height: 40px; border-radius: 50%; right: -12px; top: -10px; background: #C6B6FF"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><strong style="font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">우리 반 규칙 만들기</strong><span style="font-size: 12px; color: #64748B">최서아 선생님 · 5세</span></span>
+            <span style="flex: 0 0 auto; font-size: 13px; font-weight: 800; color: #B45309">30P</span>
+          </a></li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="kf-new" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 id="kf-new" class="kf-sec" style="margin: 0; font-size: 20px; font-weight: 900">새로 올라온 자료</h2>
+          <a href="#" style="font-size: 13px; font-weight: 500; color: #64748B; text-decoration: none">전체보기</a>
+        </div>
+        <div class="kf-new" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 14px">
+          <a href="#" style="display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #1a2e40; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #CFEFFC">
+              <div style="position: absolute; width: 72%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -14%; background: #9ADCF6"></div>
+              <div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #0A6E9E; color: #FFFFFF">NEW</span></div>
+              <div class="kf-ctitle" style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 20px; color: #0E4A66"><span style="font-size: 11px; font-weight: 700">수업계획서</span><strong style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: inherit; line-height: 1.2; word-break: keep-all">봄비 소리 음악감상</strong></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px"><span style="font-size: 13px; font-weight: 500; color: #475569">강민지 선생님</span><span style="font-size: 13px; font-weight: 800; color: #B45309">50P</span></div>
+          </a>
+          <a href="#" style="display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #1a2e40; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFE0CC">
+              <div style="position: absolute; width: 72%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -14%; background: #FFBF99"></div>
+              <div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #0A6E9E; color: #FFFFFF">NEW</span><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #6D28D9; color: #FFFFFF">AI 생성</span></div>
+              <div class="kf-ctitle" style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 20px; color: #7A2E0B"><span style="font-size: 11px; font-weight: 700">수업도구 · 교구</span><strong style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: inherit; line-height: 1.2; word-break: keep-all">숫자 꽃밭 수놀이</strong></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px"><span style="font-size: 13px; font-weight: 500; color: #475569">윤채원 선생님</span><span style="font-size: 13px; font-weight: 800; color: #B45309">60P</span></div>
+          </a>
+          <a href="#" style="display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #1a2e40; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFD0C7">
+              <div style="position: absolute; width: 72%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -14%; background: #FF9F8C"></div>
+              <div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #0A6E9E; color: #FFFFFF">NEW</span></div>
+              <div class="kf-ctitle" style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 20px; color: #7A1F10"><span style="font-size: 11px; font-weight: 700">수업도구 · PPT</span><strong style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: inherit; line-height: 1.2; word-break: keep-all">안전한 등원길 게임</strong></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px"><span style="font-size: 13px; font-weight: 500; color: #475569">김도윤 선생님</span><span style="font-size: 13px; font-weight: 800; color: #B45309">70P</span></div>
+          </a>
+          <a href="#" style="display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #1a2e40; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFDCE8">
+              <div style="position: absolute; width: 72%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -14%; background: #FFB3CB"></div>
+              <div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #FFD43B; color: #1a2e40">무료</span></div>
+              <div class="kf-ctitle" style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 20px; color: #7A1640"><span style="font-size: 11px; font-weight: 700">수업계획서</span><strong style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: inherit; line-height: 1.2; word-break: keep-all">봄 꽃 찍기 미술놀이</strong></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px"><span style="font-size: 13px; font-weight: 500; color: #475569">정하은 선생님</span><span style="font-size: 13px; font-weight: 800; color: #0F766E">무료</span></div>
+          </a>
+          <a href="#" style="display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #1a2e40; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #1a2e40">
+              <div style="position: absolute; width: 72%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -14%; background: #2D4A63"></div>
+              <div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #0F766E; color: #FFFFFF">리믹스</span></div>
+              <div class="kf-ctitle" style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 20px; color: #FFFFFF"><span style="font-size: 11px; font-weight: 700">수업계획서</span><strong style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: inherit; line-height: 1.2; word-break: keep-all">새싹 그림자 극장</strong></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px"><span style="font-size: 13px; font-weight: 500; color: #475569">한지민 선생님</span><span style="font-size: 13px; font-weight: 800; color: #B45309">50P</span></div>
+          </a>
+          <a href="#" style="display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #1a2e40; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFF1B8">
+              <div style="position: absolute; width: 72%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -14%; background: #FFE066"></div>
+              <div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #0A6E9E; color: #FFFFFF">NEW</span></div>
+              <div class="kf-ctitle" style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 20px; color: #6B4E00"><span style="font-size: 11px; font-weight: 700">수업계획서</span><strong style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: inherit; line-height: 1.2; word-break: keep-all">봄 생태 지도 만들기</strong></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px"><span style="font-size: 13px; font-weight: 500; color: #475569">이수연 선생님</span><span style="font-size: 13px; font-weight: 800; color: #B45309">100P</span></div>
+          </a>
+          <a href="#" style="display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #1a2e40; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #E6DEFF">
+              <div style="position: absolute; width: 72%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -14%; background: #C6B6FF"></div>
+              <div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #6D28D9; color: #FFFFFF">AI 생성</span></div>
+              <div class="kf-ctitle" style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 20px; color: #3B1F8F"><span style="font-size: 11px; font-weight: 700">수업계획서</span><strong style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: inherit; line-height: 1.2; word-break: keep-all">친구 강점 발견 프로젝트</strong></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px"><span style="font-size: 13px; font-weight: 500; color: #475569">정하은 선생님</span><span style="font-size: 13px; font-weight: 800; color: #B45309">80P</span></div>
+          </a>
+          <a href="#" style="display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #1a2e40; text-decoration: none">
+            <div style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #CFF5E3">
+              <div style="position: absolute; width: 72%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -14%; background: #94E3BF"></div>
+              <div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 4px; flex-wrap: wrap"><span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; line-height: 1; padding: 5px 7px; border-radius: 6px; background: #0A6E9E; color: #FFFFFF">NEW</span></div>
+              <div class="kf-ctitle" style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 5px; font-size: 20px; color: #0F5132"><span style="font-size: 11px; font-weight: 700">환경구성 · 도안</span><strong style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: inherit; line-height: 1.2; word-break: keep-all">교실 환경구성 봄 세트</strong></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 3px; padding: 0 2px"><span style="font-size: 13px; font-weight: 500; color: #475569">오세린 선생님</span><span style="font-size: 13px; font-weight: 800; color: #B45309">90P</span></div>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="kf-adapt" style="display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+        <h2 id="kf-adapt" class="kf-sec" style="margin: 0; font-size: 22px; font-weight: 900">3월 새학기 적응 주간</h2>
+        <a href="#" style="font-size: 13px; font-weight: 500; color: #64748B; text-decoration: none; white-space: nowrap">더보기</a>
+      </div>
+      <div class="kf-scroll" style="display: flex; gap: 14px; overflow-x: auto">
+        <a href="#" class="kf-poster" style="flex: 0 0 168px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1a2e40">
+          <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFD0C7; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; left: -20%; bottom: 18%; background: #FF9F8C"></span><span style="position: absolute; left: 8px; top: 8px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 6px; background: #FFD43B; color: #1a2e40">무료</span><span class="kf-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 20px; line-height: 1.2; color: #7A1F10; word-break: keep-all">우리 반 이름표 만들기</span></span>
+          <span style="font-size: 12px; color: #475569">박준호 선생님 · <b style="color: #0F766E">무료</b></span>
+        </a>
+        <a href="#" class="kf-poster" style="flex: 0 0 168px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1a2e40">
+          <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #E6DEFF; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; left: -20%; bottom: 18%; background: #C6B6FF"></span><span style="position: absolute; left: 8px; top: 8px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 6px; background: #0A6E9E; color: #FFFFFF">NEW</span><span class="kf-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 20px; line-height: 1.2; color: #3B1F8F; word-break: keep-all">선생님과 첫 인사 노래</span></span>
+          <span style="font-size: 12px; color: #475569">강민지 선생님 · <b style="color: #B45309">30P</b></span>
+        </a>
+        <a href="#" class="kf-poster" style="flex: 0 0 168px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1a2e40">
+          <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #CFF5E3; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; left: -20%; bottom: 18%; background: #94E3BF"></span><span style="position: absolute; left: 8px; top: 8px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 6px; background: #DC2626; color: #FFFFFF">UP</span><span class="kf-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 20px; line-height: 1.2; color: #0F5132; word-break: keep-all">교실 탐험 보물찾기</span></span>
+          <span style="font-size: 12px; color: #475569">윤채원 선생님 · <b style="color: #B45309">50P</b></span>
+        </a>
+        <a href="#" class="kf-poster" style="flex: 0 0 168px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1a2e40">
+          <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #1a2e40; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; left: -20%; bottom: 18%; background: #2D4A63"></span><span style="position: absolute; left: 8px; top: 8px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 6px; background: #0A6E9E; color: #FFFFFF">NEW</span><span class="kf-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 20px; line-height: 1.2; color: #FFFFFF; word-break: keep-all">엄마 아빠 보고 싶을 때</span></span>
+          <span style="font-size: 12px; color: #475569">한지민 선생님 · <b style="color: #B45309">40P</b></span>
+        </a>
+        <a href="#" class="kf-poster" style="flex: 0 0 168px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1a2e40">
+          <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFF1B8; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; left: -20%; bottom: 18%; background: #FFE066"></span><span style="position: absolute; left: 8px; top: 8px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 6px; background: #DC2626; color: #FFFFFF">UP</span><span class="kf-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 20px; line-height: 1.2; color: #6B4E00; word-break: keep-all">우리 반 규칙 만들기</span></span>
+          <span style="font-size: 12px; color: #475569">최서아 선생님 · <b style="color: #B45309">30P</b></span>
+        </a>
+        <a href="#" class="kf-poster" style="flex: 0 0 168px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1a2e40">
+          <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFDCE8; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; left: -20%; bottom: 18%; background: #FFB3CB"></span><span style="position: absolute; left: 8px; top: 8px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 6px; background: #FFD43B; color: #1a2e40">무료</span><span class="kf-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 20px; line-height: 1.2; color: #7A1640; word-break: keep-all">내 사물함 꾸미기</span></span>
+          <span style="font-size: 12px; color: #475569">정하은 선생님 · <b style="color: #0F766E">무료</b></span>
+        </a>
+        <a href="#" class="kf-poster" style="flex: 0 0 168px; display: flex; flex-direction: column; gap: 8px; min-width: 0; text-decoration: none; color: #1a2e40">
+          <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFE0CC; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; left: -20%; bottom: 18%; background: #FFBF99"></span><span style="position: absolute; left: 8px; top: 8px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 800; padding: 5px 7px; border-radius: 6px; background: #0A6E9E; color: #FFFFFF">NEW</span><span class="kf-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 20px; line-height: 1.2; color: #7A2E0B; word-break: keep-all">친구 얼굴 그리기</span></span>
+          <span style="font-size: 12px; color: #475569">이수연 선생님 · <b style="color: #B45309">50P</b></span>
+        </a>
       </div>
     </section>
 
-    <!-- ② 태그별 추천 -->
-    <section class="tag-section">
-      <div class="sec-hd">
-        <div class="sec-ttl">
-          <div class="sec-ttl-dot"></div>
-          🏷️ 이달의 추천 태그
-        </div>
+    <section aria-labelledby="kf-remix" style="display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 id="kf-remix" class="kf-sec" style="margin: 0; font-size: 22px; font-weight: 900">AI가 만들고, 선생님이 다듬었어요</h2>
+        <span style="font-size: 14px; color: #64748B">같은 수업안도 반마다 달라져요. 선생님별 버전을 비교해 보세요.</span>
       </div>
-      <div class="tag-chips-row" id="archTagChips"></div>
-      <div class="tag-scroll-wrap">
-        <button class="tag-arrow-btn tag-arr-l" onclick="archScrollTag(-1)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <div class="tag-row" id="archTagRow"></div>
-        <button class="tag-arrow-btn tag-arr-r" onclick="archScrollTag(1)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </section>
-
-    <!-- ③ 최신 리스트 -->
-    <section class="list-section">
-      <div class="sec-hd">
-        <div class="sec-ttl">
-          <div class="sec-ttl-dot"></div>
-          전체 패키지
-          <span class="sec-sub-lbl" id="archListCount">총 24개</span>
-        </div>
-        <div class="list-sort-wrap">
-          <select class="arch-flt" id="archSort" onchange="archRenderList()" style="font-size:12px;">
-            <option value="newest">최신순</option>
-            <option value="popular">인기순</option>
-            <option value="rating">평점순</option>
-            <option value="point_low">포인트 낮은순</option>
-          </select>
-        </div>
-      </div>
-      <div class="list-grid" id="archListGrid"></div>
-      <div style="text-align:center;margin-top:24px;">
-        <button class="load-more-btn" id="archLoadMoreBtn" onclick="archLoadMore()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          더 보기
-        </button>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <a href="#" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 18px; border: 1px solid #E2E8F0; background: #FFFFFF; text-decoration: none; color: #1a2e40">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700"><span style="padding: 5px 9px; border-radius: 6px; background: #EDE9FE; color: #5B21B6">AI 원본</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span style="padding: 5px 9px; border-radius: 6px; background: #CCFBF1; color: #115E59">김도윤 선생님 버전</span></div>
+          <div style="display: flex; gap: 14px; align-items: flex-start">
+            <span style="flex: 0 0 72px; height: 96px; border-radius: 10px; position: relative; overflow: hidden; background: #FFF1B8"><span style="position: absolute; width: 56px; height: 56px; border-radius: 50%; right: -16px; top: -12px; background: #FFE066"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px; font-weight: 800; line-height: 1.35">나비 한살이 탐구</strong><span style="font-size: 13px; line-height: 1.55; color: #475569">7세 4차시로 나누고, 애벌레 관찰 일지 활동지 2종을 더했어요.</span></span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 12px"><span>7세 · 4차시</span><b style="color: #B45309">120P</b></div>
+        </a>
+        <a href="#" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 18px; border: 1px solid #E2E8F0; background: #FFFFFF; text-decoration: none; color: #1a2e40">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700"><span style="padding: 5px 9px; border-radius: 6px; background: #EDE9FE; color: #5B21B6">AI 원본</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span style="padding: 5px 9px; border-radius: 6px; background: #CCFBF1; color: #115E59">이수연 선생님 버전</span></div>
+          <div style="display: flex; gap: 14px; align-items: flex-start">
+            <span style="flex: 0 0 72px; height: 96px; border-radius: 10px; position: relative; overflow: hidden; background: #CFEFFC"><span style="position: absolute; width: 56px; height: 56px; border-radius: 50%; right: -16px; top: -12px; background: #9ADCF6"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px; font-weight: 800; line-height: 1.35">새학기 친구 사귀기</strong><span style="font-size: 13px; line-height: 1.55; color: #475569">활동 시간을 20분으로 줄이고 이름 노래 놀이를 도입부에 넣었어요.</span></span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 12px"><span>5세 · 20분</span><b style="color: #B45309">50P</b></div>
+        </a>
+        <a href="#" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 18px; border: 1px solid #E2E8F0; background: #FFFFFF; text-decoration: none; color: #1a2e40">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700"><span style="padding: 5px 9px; border-radius: 6px; background: #EDE9FE; color: #5B21B6">AI 원본</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><span style="padding: 5px 9px; border-radius: 6px; background: #CCFBF1; color: #115E59">정하은 선생님 버전</span></div>
+          <div style="display: flex; gap: 14px; align-items: flex-start">
+            <span style="flex: 0 0 72px; height: 96px; border-radius: 10px; position: relative; overflow: hidden; background: #FFDCE8"><span style="position: absolute; width: 56px; height: 56px; border-radius: 50%; right: -16px; top: -12px; background: #FFB3CB"></span></span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 17px; font-weight: 800; line-height: 1.35">봄 꽃 찍기 미술놀이</strong><span style="font-size: 13px; line-height: 1.55; color: #475569">만 3세 반에 맞게 도구를 손바닥 찍기로 바꾸고 안전 안내를 추가했어요.</span></span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 12px"><span>3세 · 30분</span><b style="color: #0F766E">무료</b></div>
+        </a>
       </div>
     </section>
 
+    <section aria-labelledby="kf-tool" style="display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+        <h2 id="kf-tool" class="kf-sec" style="margin: 0; font-size: 22px; font-weight: 900">바로 쓰는 수업도구 · 도안</h2>
+        <a href="#" style="font-size: 13px; font-weight: 500; color: #64748B; text-decoration: none; white-space: nowrap">더보기</a>
+      </div>
+      <div class="kf-scroll" style="display: flex; gap: 14px; overflow-x: auto">
+        <a href="#" class="kf-tool" style="flex: 1 0 190px; min-width: 0; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1a2e40">
+          <span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #E6DEFF; color: #3B1F8F; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11v14H4zM8 3h12v14M7 11h5M7 14h3"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #64748B">카드 · PDF</span><strong style="font-size: 15px; font-weight: 800">감정 날씨 카드 24장</strong><b style="font-size: 13px; color: #B45309">40P</b></span>
+        </a>
+        <a href="#" class="kf-tool" style="flex: 1 0 190px; min-width: 0; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1a2e40">
+          <span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #FFE0CC; color: #7A2E0B; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7a3 3 0 1 0 0-.01M12 10v11M12 15c-3 0-5-2-5-4 3 0 5 2 5 4zM12 17c3 0 5-2 5-4-3 0-5 2-5 4z"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #64748B">교구 도안</span><strong style="font-size: 15px; font-weight: 800">숫자 꽃밭 수놀이 판</strong><b style="font-size: 13px; color: #B45309">60P</b></span>
+        </a>
+        <a href="#" class="kf-tool" style="flex: 1 0 190px; min-width: 0; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1a2e40">
+          <span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #CFEFFC; color: #0E4A66; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4M10 8.5v4l3.5-2z"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #64748B">게임 · PPT</span><strong style="font-size: 15px; font-weight: 800">동물 소리 퀴즈</strong><b style="font-size: 13px; color: #0F766E">무료</b></span>
+        </a>
+        <a href="#" class="kf-tool" style="flex: 1 0 190px; min-width: 0; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1a2e40">
+          <span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #CFF5E3; color: #0F5132; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v12H3zM7 20l2-4M17 20l-2-4M7 8h4v4H7zM14 8h3M14 11h3"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #64748B">환경구성</span><strong style="font-size: 15px; font-weight: 800">봄 교실 게시판 세트</strong><b style="font-size: 13px; color: #B45309">90P</b></span>
+        </a>
+        <a href="#" class="kf-tool" style="flex: 1 0 190px; min-width: 0; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1a2e40">
+          <span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #FFF1B8; color: #6B4E00; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 9l2 2 4-4M9 15h6"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #64748B">활동지</span><strong style="font-size: 15px; font-weight: 800">씨앗 관찰 일지</strong><b style="font-size: 13px; color: #B45309">20P</b></span>
+        </a>
+        <a href="#" class="kf-tool" style="flex: 1 0 190px; min-width: 0; display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #1a2e40">
+          <span style="aspect-ratio: 1 / 1; border-radius: 16px; background: #FFDCE8; color: #7A1640; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 12px; font-weight: 700; color: #64748B">노래 · 율동</span><strong style="font-size: 15px; font-weight: 800">봄맞이 체조 음원</strong><b style="font-size: 13px; color: #B45309">30P</b></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+</div>
+</div>
+
+<!-- ════ CONTENT DETAIL VIEW (콘텐츠 상세) ════ -->
+<div id="view-content-detail">
+  <div class="arch-topbar">
+    <div class="arch-topbar-left">
+      <button class="arch-back-btn" onclick="showArchive()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        콘텐츠마켓
+      </button>
+      <div class="arch-page-title">🛍️ 콘텐츠 상세</div>
+    </div>
   </div>
+<div class="kd" style="width: 100%; background: #F6FAFD; font-family: 'Noto Sans KR', sans-serif; color: #1a2e40; display: flex; flex-direction: column">
+
+
+  <div class="kd-pad" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 20px 40px 0; box-sizing: border-box">
+    <nav aria-label="현재 위치" style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #64748B; flex-wrap: wrap">
+      <a href="#" onclick="showArchive();return false;" style="display: flex; align-items: center; gap: 4px; color: #475569; text-decoration: none; font-weight: 700">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>콘텐츠 마켓</a>
+      <span aria-hidden="true">›</span><span id="kdCrumb">수업계획서</span><span aria-hidden="true">›</span><span id="kdCrumb2">7세 · 자연탐구</span>
+    </nav>
+  </div>
+
+  <main class="kd-pad" style="max-width: 1320px; width: 100%; margin: 0 auto; padding: 20px 40px 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+    <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+      <section aria-label="표지와 미리보기" style="display: flex; flex-wrap: wrap; gap: 20px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 22px; padding: 24px; box-sizing: border-box">
+        <div class="kd-cover" id="kdCover" style="flex: 0 1 300px; width: 100%; aspect-ratio: 3 / 4; position: relative; overflow: hidden; border-radius: 18px; background: #CFF5E3; color: #0F5132">
+          <span id="kdC1" style="position: absolute; width: 75%; aspect-ratio: 1 / 1; border-radius: 50%; right: -22%; top: -12%; background: #94E3BF"></span>
+          <span style="position: absolute; width: 28%; aspect-ratio: 1 / 1; border-radius: 30%; transform: rotate(20deg); left: 12%; top: 34%; background: rgba(255,255,255,.35)"></span>
+          <span style="position: absolute; left: 14px; top: 14px; display: flex; gap: 5px">
+            <span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 800; padding: 6px 8px; border-radius: 6px; background: #DC2626; color: #FFFFFF">UP</span>
+            <span style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 800; padding: 6px 8px; border-radius: 6px; background: #6D28D9; color: #FFFFFF">AI 생성</span>
+          </span>
+          <span style="position: absolute; left: 22px; right: 22px; bottom: 26px; display: flex; flex-direction: column; gap: 8px">
+            <span id="kdCoverCat" style="font-size: 13px; font-weight: 700">수업계획서 · 4단계</span>
+            <strong id="kdCoverTitle" style="font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.15; word-break: keep-all">봄 씨앗 관찰 수업</strong>
+          </span>
+        </div>
+        <div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; align-items: center; justify-content: space-between">
+            <strong style="font-size: 15px; font-weight: 800">미리보기</strong>
+            <span style="font-size: 12px; color: #64748B">6종 중 3종 공개</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <a href="#" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #1a2e40">
+              <span style="aspect-ratio: 3 / 4; border-radius: 10px; background: #FFFFFF; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 6px; padding: 10px; box-sizing: border-box">
+                <span style="height: 8px; width: 70%; border-radius: 4px; background: #CBD5E1"></span>
+                <span style="height: 6px; width: 90%; border-radius: 3px; background: #E2E8F0"></span>
+                <span style="height: 6px; width: 80%; border-radius: 3px; background: #E2E8F0"></span>
+                <span style="flex: 1 1 auto; border-radius: 6px; background: #F0FDF4"></span>
+              </span>
+              <span style="font-size: 12px; font-weight: 700">씨앗 관찰 일지</span>
+            </a>
+            <a href="#" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #1a2e40">
+              <span style="aspect-ratio: 3 / 4; border-radius: 10px; background: #FFF8EE; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; color: #B45309">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h11v14H4zM8 3h12v14"></path></svg>
+              </span>
+              <span style="font-size: 12px; font-weight: 700">관찰 카드 12장</span>
+            </a>
+            <a href="#" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #1a2e40">
+              <span style="aspect-ratio: 3 / 4; border-radius: 10px; background: #EFF9FF; border: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; color: #0E5F88">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 8"></path></svg>
+              </span>
+              <span style="font-size: 12px; font-weight: 700">씨앗 사진 자료</span>
+            </a>
+          </div>
+          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; background: #F8FAFC; font-size: 13px; line-height: 1.6; color: #475569">
+            <strong style="font-size: 13px; color: #1a2e40">이 수업은 이렇게 만들어졌어요</strong>
+            <span>키드키즈 AI가 만든 수업안을 <span class="kd-tn">박준호</span> 선생님이 7세 반에서 직접 해 보고, 관찰 일지와 교사 도움말을 보완해 등록했어요.</span>
+          </div>
+        </div>
+      </section>
+
+      <nav class="kd-tabs kd-scroll" aria-label="상세 메뉴" style="position: sticky; top: 114px; z-index: 4; display: flex; gap: 4px; overflow-x: auto; background: #F6FAFD; border-bottom: 1px solid #E2E8F0">
+        <a href="#kd-intro" style="flex: 0 0 auto; padding: 14px 16px; font-size: 15px; font-weight: 900; color: #1a2e40; text-decoration: none; box-shadow: inset 0 -3px 0 #1a2e40">수업 소개</a>
+        <a href="#kd-flow" style="flex: 0 0 auto; padding: 14px 16px; font-size: 15px; font-weight: 500; color: #64748B; text-decoration: none">수업 흐름</a>
+        <a href="#kd-mats" style="flex: 0 0 auto; padding: 14px 16px; font-size: 15px; font-weight: 500; color: #64748B; text-decoration: none">포함 자료 6</a>
+        <a href="#kd-review" style="flex: 0 0 auto; padding: 14px 16px; font-size: 15px; font-weight: 500; color: #64748B; text-decoration: none">후기 2</a>
+      </nav>
+
+      <section aria-labelledby="kd-teacher-h" style="display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E2E8F0">
+        <h2 id="kd-teacher-h" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">선생님 소개</h2>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+          <span style="flex: 0 0 72px; height: 72px; border-radius: 50%; background: #CFF5E3; color: #0F5132; font-weight: 900; font-size: 28px; display: flex; align-items: center; justify-content: center; position: relative"><span class="kd-av">박</span>
+            <span aria-hidden="true" style="position: absolute; right: -2px; bottom: -2px; width: 26px; height: 26px; border-radius: 50%; background: #F59E0B; border: 3px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+            </span>
+          </span>
+          <div style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+              <strong style="font-size: 18px; font-weight: 900"><span class="kd-tn">박준호</span> 선생님</strong>
+              <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 14px; background: #FEF3C7; color: #92400E">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-7 8-7 0 5-3 7-8 7zM12 14c0-3-2-5-6-5 0 4 2 5 6 5z"></path></svg>열매 등급 · Lv.4</span>
+              <span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 14px; background: #EFF9FF; color: #0E5F88">인증 교사</span>
+            </div>
+            <span style="font-size: 13px; color: #64748B">부산 해운대어린이집 · 7세 반 담임 · 경력 [N]년</span>
+            <span style="font-size: 14px; line-height: 1.6; color: #334155">[선생님 한 줄 소개 — 예: 바깥 놀이와 자연탐구 수업을 주로 만들어요]</span>
+          </div>
+          <div style="display: flex; gap: 8px; flex: 0 0 auto">
+            <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #1479AD; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">팔로우</button>
+            <a href="#" style="display: flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #CBD5E1; color: #1a2e40; font-size: 14px; font-weight: 700; text-decoration: none">자료 전체보기</a>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: 12px; background: #F8FAFC"><strong style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 800">32</strong><span style="font-size: 12px; color: #64748B">등록 자료</span></span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: 12px; background: #F8FAFC"><strong style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 800">[N]</strong><span style="font-size: 12px; color: #64748B">누적 판매</span></span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: 12px; background: #F8FAFC"><strong style="display: flex; align-items: center; gap: 3px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 800"><svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>[4.8]</strong><span style="font-size: 12px; color: #64748B">평균 별점</span></span>
+          <span style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border-radius: 12px; background: #F8FAFC"><strong style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 18px; font-weight: 800">[N]</strong><span style="font-size: 12px; color: #64748B">팔로워</span></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="display: flex; justify-content: space-between; font-size: 12px; color: #64748B"><span>크리에이터 등급</span><a href="#" style="color: #64748B">등급 기준 보기</a></span>
+          <ol aria-label="크리에이터 등급 단계" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px">
+            <li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 500; color: #64748B; text-align: center"><span style="height: 6px; border-radius: 3px; background: #F59E0B"></span>새싹</li>
+            <li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 500; color: #64748B; text-align: center"><span style="height: 6px; border-radius: 3px; background: #F59E0B"></span>잎새</li>
+            <li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 500; color: #64748B; text-align: center"><span style="height: 6px; border-radius: 3px; background: #F59E0B"></span>꽃</li>
+            <li aria-current="step" style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 900; color: #92400E; text-align: center"><span style="height: 6px; border-radius: 3px; background: #F59E0B"></span>열매</li>
+            <li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 500; color: #64748B; text-align: center"><span style="height: 6px; border-radius: 3px; background: #E2E8F0"></span>나무</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="kd-intro" aria-labelledby="kd-intro-h" style="display: flex; flex-direction: column; gap: 14px">
+        <h2 id="kd-intro-h" style="margin: 0; font-size: 20px; font-weight: 900">수업 소개</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #334155">아이들이 강낭콩·해바라기 씨앗을 직접 만져 보고 화분에 심은 뒤, 싹이 트고 자라는 과정을 일주일 동안 관찰해 그림과 말로 기록하는 자연탐구 수업이에요.</p>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0">
+          <strong style="font-size: 14px; font-weight: 800">수업 목표</strong>
+          <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.8; color: #475569">
+            <li>씨앗의 모양·크기·색을 비교하며 특징을 말할 수 있다.</li>
+            <li>씨앗이 자라는 데 필요한 조건(물, 햇빛, 흙)을 경험으로 안다.</li>
+            <li>관찰한 변화를 그림이나 간단한 말로 기록하고 친구와 나눈다.</li>
+          </ul>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+          <span style="font-size: 13px; color: #64748B; margin-right: 4px">누리과정 연계</span>
+          <span style="font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 16px; background: #F0FDF4; color: #15803D">자연탐구</span>
+          <span style="font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 16px; background: #EFF9FF; color: #0E5F88">의사소통</span>
+          <span style="font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 16px; background: #F5F3FF; color: #6D28D9">예술경험</span>
+        </div>
+      </section>
+
+      <section id="kd-flow" aria-labelledby="kd-flow-h" style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: baseline; gap: 10px">
+          <h2 id="kd-flow-h" style="margin: 0; font-size: 20px; font-weight: 900">수업 흐름</h2>
+          <span style="font-size: 14px; color: #64748B">총 40분 · 4단계</span>
+        </div>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+          <li style="display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="flex: 0 0 36px; height: 36px; border-radius: 50%; background: #3AAEE0; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center">1</span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <strong style="font-size: 15px; font-weight: 800">씨앗 살펴보기 <span style="font-size: 13px; font-weight: 500; color: #64748B">· 10분</span></strong>
+              <span style="font-size: 14px; line-height: 1.6; color: #475569">여러 씨앗을 돋보기로 보고 모양·크기·색이 어떻게 다른지 이야기해요.</span>
+              <span style="font-size: 12px; font-weight: 700; color: #0E5F88">활용 자료 · 씨앗 사진 자료</span>
+            </span>
+          </li>
+          <li style="display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="flex: 0 0 36px; height: 36px; border-radius: 50%; background: #10B981; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center">2</span>
+            <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <strong style="font-size: 15px; font-weight: 800">화분에 심기 <span style="font-size: 13px; font-weight: 500; color: #64748B">· 10분</span></strong>
+              <span style="font-size: 14px; line-height: 1.6; color: #475569">모둠별로 화분에 흙을 담고 씨앗을 심은 뒤 이름표를 꽂아요.</span>
+              <span style="font-size: 12px; font-weight: 700; color: #0E5F88">활용 자료 · 화분 이름표 도안</span>
+            </span>
+          </li>
+          <li style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 16px; background: #FFFFFF; border: 1px dashed #CBD5E1">
+            <span style="display: flex; gap: 16px; align-items: center; opacity: 0.45">
+              <span style="flex: 0 0 36px; height: 36px; border-radius: 50%; background: #818CF8; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center">3</span>
+              <strong style="font-size: 15px; font-weight: 800">관찰 기록하기 <span style="font-size: 13px; font-weight: 500">· 10분</span></strong>
+            </span>
+            <span style="display: flex; gap: 16px; align-items: center; opacity: 0.45">
+              <span style="flex: 0 0 36px; height: 36px; border-radius: 50%; background: #F59E0B; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center">4</span>
+              <strong style="font-size: 15px; font-weight: 800">친구들과 나누기 <span style="font-size: 13px; font-weight: 500">· 10분</span></strong>
+            </span>
+            <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #334155; padding-top: 8px; border-top: 1px solid #F1F5F9">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+              구매하면 3·4단계 활동과 교사 도움말 전체를 볼 수 있어요</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="kd-mats" aria-labelledby="kd-mats-h" style="display: flex; flex-direction: column; gap: 14px">
+        <h2 id="kd-mats-h" style="margin: 0; font-size: 20px; font-weight: 900">포함 자료 6종</h2>
+        <div class="kd-mats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #F0FDF4; color: #15803D; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">PDF</span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; font-weight: 700">씨앗 관찰 일지</strong><span style="font-size: 12px; color: #64748B">활동지 · 2쪽</span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #FFF8EE; color: #B45309; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">PDF</span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; font-weight: 700">관찰 카드 12장</strong><span style="font-size: 12px; color: #64748B">수업도구 · 출력용</span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #EFF9FF; color: #0E5F88; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">JPG</span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; font-weight: 700">씨앗 사진 자료</strong><span style="font-size: 12px; color: #64748B">사진 8장</span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #F5F3FF; color: #6D28D9; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">PDF</span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; font-weight: 700">화분 이름표 도안</strong><span style="font-size: 12px; color: #64748B">도안 · 1쪽</span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #F1F5F9; color: #334155; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">TXT</span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; font-weight: 700">교사 도움말</strong><span style="font-size: 12px; color: #64748B">단계별 발문 예시</span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="flex: 0 0 40px; height: 40px; border-radius: 10px; background: #FFF1F2; color: #BE123C; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800">TXT</span>
+            <span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 14px; font-weight: 700">알림장·기록 예문</strong><span style="font-size: 12px; color: #64748B">바로 복사해서 사용</span></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="kd-review" aria-labelledby="kd-review-h" style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 id="kd-review-h" style="margin: 0; font-size: 20px; font-weight: 900">구매한 선생님 후기</h2>
+          <a href="#" style="font-size: 13px; font-weight: 500; color: #64748B; text-decoration: none">전체보기</a>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 20px 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0">
+          <div style="flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px">
+            <strong style="font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 40px; font-weight: 800; line-height: 1">4.5</strong>
+            <span role="img" aria-label="별점 5점 만점에 4.5점" style="display: flex; gap: 2px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="kd-half"><stop offset="50%" stop-color="#F59E0B"></stop><stop offset="50%" stop-color="#E2E8F0"></stop></linearGradient></defs><path fill="url(#kd-half)" d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+            </span>
+            <span style="font-size: 12px; color: #64748B">후기 2개</span>
+          </div>
+          <div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #475569">
+            <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 22px">5점</span><span style="flex: 1 1 auto; height: 8px; border-radius: 4px; background: #F1F5F9; overflow: hidden"><span style="display: block; width: 50%; height: 100%; background: #F59E0B"></span></span><span style="flex: 0 0 16px; text-align: right">1</span></span>
+            <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 22px">4점</span><span style="flex: 1 1 auto; height: 8px; border-radius: 4px; background: #F1F5F9; overflow: hidden"><span style="display: block; width: 50%; height: 100%; background: #F59E0B"></span></span><span style="flex: 0 0 16px; text-align: right">1</span></span>
+            <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 22px">3점</span><span style="flex: 1 1 auto; height: 8px; border-radius: 4px; background: #F1F5F9"></span><span style="flex: 0 0 16px; text-align: right">0</span></span>
+            <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 22px">2점</span><span style="flex: 1 1 auto; height: 8px; border-radius: 4px; background: #F1F5F9"></span><span style="flex: 0 0 16px; text-align: right">0</span></span>
+            <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 0 0 22px">1점</span><span style="flex: 1 1 auto; height: 8px; border-radius: 4px; background: #F1F5F9"></span><span style="flex: 0 0 16px; text-align: right">0</span></span>
+          </div>
+          <a href="#" style="flex: 0 0 auto; display: flex; align-items: center; height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #1479AD; color: #1479AD; font-size: 14px; font-weight: 700; text-decoration: none">후기 쓰기</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #64748B">
+              <span role="img" aria-label="별점 5점" style="display: flex; gap: 1px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+              </span>
+              <strong style="color: #1a2e40">[작성자]</strong><span>6세 반 · 내 수업으로 수정해서 사용</span><span>· [날짜]</span>
+            </span>
+            <span style="font-size: 14px; line-height: 1.65; color: #334155">[후기 내용 — 실제 구매 후기가 들어가는 자리]</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px 20px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E8F0">
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: #64748B">
+              <span role="img" aria-label="별점 4점" style="display: flex; gap: 1px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="#E2E8F0" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+              </span>
+              <strong style="color: #1a2e40">[작성자]</strong><span>7세 반 · 그대로 사용</span><span>· [날짜]</span>
+            </span>
+            <span style="font-size: 14px; line-height: 1.65; color: #334155">[후기 내용 — 실제 구매 후기가 들어가는 자리]</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="kd-more-h" style="display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; align-items: center; justify-content: space-between">
+          <h2 id="kd-more-h" style="margin: 0; font-size: 20px; font-weight: 900"><span class="kd-tn">박준호</span> 선생님의 다른 자료</h2>
+          <a href="#" style="font-size: 13px; font-weight: 500; color: #64748B; text-decoration: none">전체보기</a>
+        </div>
+        <div class="kd-scroll" style="display: flex; gap: 14px; overflow-x: auto">
+          <a href="#" class="kd-poster" style="flex: 0 0 160px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1a2e40">
+            <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFD0C7; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; right: -20%; top: -10%; background: #FF9F8C"></span><span class="kd-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 19px; line-height: 1.2; color: #7A1F10">이름표 꾸미기 도안 12종</span></span>
+            <b style="font-size: 13px; color: #0F766E">무료</b>
+          </a>
+          <a href="#" class="kd-poster" style="flex: 0 0 160px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1a2e40">
+            <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #FFF1B8; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; right: -20%; top: -10%; background: #FFE066"></span><span class="kd-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 19px; line-height: 1.2; color: #6B4E00">봄 나뭇잎 탁본 놀이</span></span>
+            <b style="font-size: 13px; color: #B45309">40P</b>
+          </a>
+          <a href="#" class="kd-poster" style="flex: 0 0 160px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1a2e40">
+            <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #CFEFFC; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; right: -20%; top: -10%; background: #9ADCF6"></span><span class="kd-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 19px; line-height: 1.2; color: #0E4A66">빗방울 물감 번지기</span></span>
+            <b style="font-size: 13px; color: #B45309">50P</b>
+          </a>
+          <a href="#" class="kd-poster" style="flex: 0 0 160px; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #1a2e40">
+            <span style="position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; background: #E6DEFF; display: block"><span style="position: absolute; width: 70%; aspect-ratio: 1 / 1; border-radius: 50%; right: -20%; top: -10%; background: #C6B6FF"></span><span class="kd-ptitle" style="position: absolute; left: 12px; right: 12px; bottom: 14px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-size: 19px; line-height: 1.2; color: #3B1F8F">곤충 몸 구조 퍼즐</span></span>
+            <b style="font-size: 13px; color: #B45309">60P</b>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <aside aria-label="구매 정보" class="kd-panel" style="flex: 1 1 360px; min-width: 0; position: sticky; top: 130px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 22px; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span id="kdCat" style="font-size: 13px; font-weight: 700; color: #15803D">수업계획서 · 자연탐구</span>
+        <h1 id="kdTitle" class="kd-h1" style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.3">봄 씨앗 관찰 수업</h1>
+        <a href="#kd-review" style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #475569; text-decoration: none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"></path></svg>
+          <strong style="color: #1a2e40">4.5</strong><span style="text-decoration: underline">후기 2개</span></a>
+        <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #475569">씨앗을 직접 심고 일주일 동안 자라는 과정을 관찰·기록하는 4단계 수업</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #F8FAFC"><span style="font-size: 11px; color: #64748B">연령</span><strong style="font-size: 14px">7세 (6세 가능)</strong></span>
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #F8FAFC"><span style="font-size: 11px; color: #64748B">시간</span><strong style="font-size: 14px">40분 · 4단계</strong></span>
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #F8FAFC"><span style="font-size: 11px; color: #64748B">포함 자료</span><strong style="font-size: 14px">6종</strong></span>
+        <span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: #F8FAFC"><span style="font-size: 11px; color: #64748B">시기</span><strong style="font-size: 14px">3~4월</strong></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid #F1F5F9; border-bottom: 1px solid #F1F5F9">
+        <span style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: #CFF5E3; color: #0F5132; font-weight: 900; font-size: 17px; display: flex; align-items: center; justify-content: center"><span class="kd-av">박</span></span>
+        <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap"><strong style="font-size: 14px; font-weight: 800"><span class="kd-tn">박준호</span> 선생님</strong><span style="font-size: 11px; font-weight: 800; padding: 3px 7px; border-radius: 10px; background: #FEF3C7; color: #92400E">열매 Lv.4</span></span><span style="font-size: 12px; color: #64748B">부산 해운대어린이집 · 자료 32개</span></span>
+        <button style="flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #1479AD; background: #FFFFFF; color: #1479AD; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer">팔로우</button>
+      </div>
+      <div style="display: flex; align-items: flex-end; justify-content: space-between">
+        <span style="display: flex; align-items: center; gap: 6px; font-family: 'Plus Jakarta Sans', 'Noto Sans KR', sans-serif; font-size: 28px; font-weight: 800; color: #B45309">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#F59E0B" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg><span id="kdPrice">80P</span></span>
+        <span id="kdBal" style="font-size: 13px; color: #64748B">보유 1,240P → 구매 후 1,160P</span>
+      </div>
+      <div class="kd-deskbuy" style="display: flex; flex-direction: column; gap: 8px">
+        <a href="#" onclick="openModal(kdCur.title);return false;" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 54px; border-radius: 14px; background: #1479AD; color: #FFFFFF; font-weight: 800; font-size: 16px; text-decoration: none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>구매하고 내 수업으로 담기</a>
+        <div style="display: flex; gap: 8px">
+          <a href="#" id="kdCartBtn" onclick="mkAddCart(kdCur.title);kdSyncCart();return false;" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; border-radius: 12px; border: 1px solid #CBD5E1; color: #1a2e40; font-weight: 700; font-size: 14px; text-decoration: none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"></path><circle cx="9" cy="19.5" r="1.5"></circle><circle cx="17" cy="19.5" r="1.5"></circle></svg><span id="kdCartTxt">장바구니</span></a>
+          <a href="#" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; height: 46px; border-radius: 12px; border: 1px solid #CBD5E1; color: #1a2e40; font-weight: 700; font-size: 14px; text-decoration: none">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>찜하기</a>
+        </div>
+      </div>
+      <ul style="margin: 0; padding: 14px 16px 14px 32px; border-radius: 12px; background: #F8FAFC; font-size: 12px; line-height: 1.8; color: #475569">
+        <li>구매하면 <b style="color: #1a2e40">내 수업계획서</b>로 복사돼 자유롭게 고칠 수 있어요.</li>
+        <li>고친 수업을 다시 판매하면 원작자가 함께 표시돼요.</li>
+        <li>자료 다운로드 후에는 환불이 어려워요.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <div class="kd-buybar" style="display: none; position: sticky; bottom: 0; z-index: 6; align-items: center; gap: 10px; padding: 10px 16px 14px; background: #FFFFFF; border-top: 1px solid #E2E8F0; margin-top: auto">
+    <a href="#" aria-label="찜하기" style="flex: 0 0 48px; height: 48px; border-radius: 12px; border: 1px solid #CBD5E1; color: #1a2e40; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></a>
+    <a href="#" onclick="openModal(kdCur.title);return false;" style="flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 12px; background: #1479AD; color: #FFFFFF; font-weight: 800; font-size: 15px; text-decoration: none"><span id="kdPrice2">80P</span>&nbsp;· 구매하고 내 수업으로 담기</a>
+  </div>
+</div>
 </div>
 
 <!-- ════ DEMO VIEW ════════════════════════════════════ -->
@@ -6094,6 +6749,11 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 
           <!-- 다른 영역의 놀이도 살펴볼까요? — "태극기 이야기" 시나리오에서만 채워짐 -->
           <div id="s4OtherAreas"></div>
+
+          <!-- AI 결과 평가 — 선택형이며 자료 활용·다운로드·수업계획 저장을 제한하지 않는다 -->
+          <section class="s4-feedback" id="s4ResultFeedback" aria-labelledby="s4FeedbackTitle">
+            <div id="s4FeedbackContent"></div>
+          </section>
         </div>
       </div>
 
@@ -11740,7 +12400,7 @@ function downloadAllMybox(){
 
 /* ── 모든 view 숨기는 헬퍼 ── */
 function hideAllViews(){
-  ['view-main','view-demo','view-archive','view-mybox','view-schedule','view-execute'].forEach(function(id){
+  ['view-main','view-demo','view-archive','view-content-detail','view-mybox','view-schedule','view-execute'].forEach(function(id){
     var el = document.getElementById(id);
     if(el) el.style.display='none';
   });
@@ -12451,16 +13111,107 @@ let archRankPos=0, archRankPaused=false, archRankInit=false;
 
 /* 자료실 초기화 (처음 열 때만 슬라이드 시작) */
 function archInit(){
-  archFilter();
-  archRenderTagChips();
-  archRenderTagRow();
-  if(!archRankInit){
-    archRankInit=true;
-    archStartSlide();
-  }
+  mkInitHover();
+}
+/* ── 콘텐츠마켓: 호버(보기/담기) + 장바구니 ── */
+var mkCart=[];
+function mkInitHover(){
+  var root=document.getElementById('view-archive');
+  if(!root||root.dataset.mkInit)return;
+  root.dataset.mkInit='1';
+  var specs=[
+    {sel:'.kf-new > a > div:first-child', title:'.kf-ctitle strong'},
+    {sel:'.kf-poster > span:first-child', title:'.kf-ptitle'},
+    {sel:'.kf-tool > span:first-child', title:'span:last-child strong', own:true}
+  ];
+  specs.forEach(function(sp){
+    root.querySelectorAll(sp.sel).forEach(function(th){
+      var a=th.closest('a');
+      var tEl=a.querySelector(sp.title);
+      var title=tEl?tEl.textContent.trim():'콘텐츠';
+      th.classList.add('kf-thumb');
+      var ov=document.createElement('div');
+      ov.className='kf-ov';
+      ov.innerHTML='<button type="button" class="ov-view">보기</button><button type="button" class="ov-add">담기</button>';
+      th.appendChild(ov);
+      ov.addEventListener('click',function(e){e.preventDefault();});
+      ov.querySelector('.ov-add').addEventListener('click',function(e){e.preventDefault();e.stopPropagation();mkAddCart(title,e.currentTarget);});
+    });
+  });
+  /* 콘텐츠 클릭 → 상세 */
+  root.querySelectorAll('.kf-new > a, .kf-poster, .kf-tool, .kf-rank-row').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();kdOpen(a);});
+  });
+  root.querySelectorAll('ol li > a').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();kdOpen(a);});
+  });
+}
+/* ── 콘텐츠 상세 ── */
+var kdCur={title:''};
+function kdLum(c){var m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c||'');if(!m)return 1;return (0.299*m[1]+0.587*m[2]+0.114*m[3])/255;}
+function kdOpen(a){
+  var tEl=a.querySelector('.kf-ctitle strong,.kf-ptitle,strong');
+  var title=tEl?tEl.textContent.trim():'콘텐츠';
+  var txt=a.textContent.replace(/\s+/g,' ');
+  var tm=/([가-힣]{2,4}) 선생님/.exec(txt);
+  var pm=txt.match(/\d[\d,]*P|무료/g);
+  var price=pm?pm[pm.length-1]:'';
+  var cat='';
+  var cEl=a.querySelector('.kf-ctitle span');
+  if(cEl)cat=cEl.textContent.trim();
+  else if(a.classList.contains('kf-tool')){var s=a.querySelector('span:last-child span');if(s)cat=s.textContent.trim();}
+  var th=a.querySelector('.kf-thumb')||a.children[2];
+  var bg='',circle='';
+  if(th){bg=getComputedStyle(th).backgroundColor;var c1=th.firstElementChild;if(c1&&!c1.classList.contains('kf-ov')&&c1.tagName!=='svg')circle=getComputedStyle(c1).backgroundColor;}
+  kdCur={title:title};
+  var $=function(id){return document.getElementById(id);};
+  $('kdTitle').textContent=title;
+  $('kdCoverTitle').textContent=title;
+  $('kdCoverCat').textContent=cat?cat:'수업계획서';
+  $('kdCat').textContent=cat?cat:'수업계획서';
+  $('kdCrumb').textContent=cat?cat.split('·')[0].trim():'수업계획서';
+  $('kdCrumb2').textContent=title;
+  if(tm){document.querySelectorAll('#view-content-detail .kd-tn').forEach(function(n){n.textContent=tm[1];});
+    document.querySelectorAll('#view-content-detail .kd-av').forEach(function(n){n.textContent=tm[1].charAt(0);});}
+  if(price){$('kdPrice').textContent=price;$('kdPrice2').textContent=price;
+    var free=price==='무료';
+    $('kdBal').textContent=free?'무료로 바로 받을 수 있어요':'보유 '+document.getElementById('pointDisplay').textContent+'P';}
+  var cv=$('kdCover');
+  if(bg){cv.style.background=bg;cv.style.color=kdLum(bg)<0.45?'#FFFFFF':'#1a2e40';}
+  $('kdC1').style.background=circle||'rgba(255,255,255,.35)';
+  kdSyncCart();
+  var v=document.getElementById('view-content-detail');
+  hideAllViews();v.style.display='block';
+  window.scrollTo({top:0,behavior:'auto'});
+}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#view-content-detail a[href="#"],#view-archive a[href="#"]');if(a)e.preventDefault();});
+function kdSyncCart(){
+  var on=mkCart.indexOf(kdCur.title)>=0;
+  var t=document.getElementById('kdCartTxt');if(t)t.textContent=on?'담김 ✓':'장바구니';
+}
+function mkAddCart(title,btn){
+  var i=mkCart.indexOf(title);
+  if(i>=0){ mkCart.splice(i,1); mkSyncBtns(title,false); mkToast('장바구니에서 뺐어요'); }
+  else { mkCart.push(title); mkSyncBtns(title,true); mkToast('장바구니에 담았어요'); }
+  mkUpdateCart(true);
+}
+function mkSyncBtns(title,on){
+  document.querySelectorAll('#view-archive .kf-thumb').forEach(function(th){
+    var a=th.closest('a'),t=a.querySelector('.kf-ctitle strong,.kf-ptitle,span:last-child strong');
+    if(t&&t.textContent.trim()===title){var b=th.querySelector('.ov-add');b.classList.toggle('in',on);b.textContent=on?'담김 ✓':'담기';}
+  });
+}
+function mkUpdateCart(bump){
+  var c=document.getElementById('cartCount'),btn=document.getElementById('cartBtn');
+  c.textContent=mkCart.length;
+  c.style.display=mkCart.length?'block':'none';
+  if(bump){btn.classList.remove('bump');void btn.offsetWidth;btn.classList.add('bump');}
+}
+function mkToast(t){ if(typeof _s4ShowToast==='function') _s4ShowToast(t); }
+function mkCartOpen(){
+  alert(mkCart.length?('장바구니 ('+mkCart.length+')\n\n'+mkCart.join('\n')):'장바구니가 비어 있어요.');
 }
 
-/* ── 랭킹 슬라이더 ──────────────────────────────────── */
 function archMakeRankCard(pkg, rank){
   const rc=rank<=3?`r${rank}`:'rn';
   const rl=rank<=3?`${rank}위`:`${rank}`;
@@ -15136,6 +15887,14 @@ var _S4_PKG_META=[
 function renderStep4MultiCombo(dataList){
   if(!dataList||!dataList.length) return;
 
+  /* 새 AI 결과 배열에는 새 결과/요청 ID를 부여하고, 같은 결과 객체를 다시 열면 기존 ID를
+     재사용한다. 따라서 결과별 평가는 분리되고 동일 결과의 중복 평가는 갱신으로 처리된다. */
+  var feedbackSeed=dataList[0]._feedbackResultId||('AIRES-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase());
+  dataList.forEach(function(item){if(item&&!item._feedbackResultId)item._feedbackResultId=feedbackSeed;});
+  window._s4FeedbackResultId=feedbackSeed;
+  window._s4FeedbackRequestId=dataList[0]._feedbackRequestId||('REQ-FRONT-'+feedbackSeed.replace('AIRES-',''));
+  dataList.forEach(function(item){if(item&&!item._feedbackRequestId)item._feedbackRequestId=window._s4FeedbackRequestId;});
+
   /* 체크 상태 초기화: 전체 선택 */
   window._s4CheckedIdxs=dataList.map(function(_,i){return i;});
 
@@ -15902,6 +16661,7 @@ function showComboDetail(idx){
   /* AI 요약 — 현재 선택된 실제 단계 데이터로 전체 흐름 인포그래픽을 다시 만든다. */
   _renderS4AIOverview(d,window._s4FlowArr||[]);
   _renderS4FloatToc();
+  _renderS4ResultFeedback();
 
 }
 
@@ -16330,7 +17090,7 @@ function _renderS4PostRecordSection(wrap,homeText,options){
       '</div>'+
       '<div class="s4n-postrecord-tabs" role="tablist" aria-label="수업 후 기록 예문 선택">'+
         '<button class="s4n-postrecord-tab'+activeClass('notice')+'" type="button" role="tab" data-record-tab="notice" onclick="switchS4PostRecordTab(\'notice\')">알림장 예문</button>'+
-        '<button class="s4n-postrecord-tab'+activeClass('observation')+'" type="button" role="tab" data-record-tab="observation" onclick="switchS4PostRecordTab(\'observation\')">활동평가</button>'+
+        '<button class="s4n-postrecord-tab'+activeClass('observation')+'" type="button" role="tab" data-record-tab="observation" onclick="switchS4PostRecordTab(\'observation\')">놀이 기록 및 지원 계획</button>'+
       '</div>'+
       '<div class="s4n-postrecord-pane'+activeClass('notice')+'" data-record-pane="notice">'+
         '<div class="s4n-postrecord-content-head"><div class="s4n-postrecord-content-title">알림장 예문</div><button class="s4n-postrecord-copy" type="button" onclick="_s4CopyPostRecord(\'notice\')">복사하기</button></div>'+
@@ -16338,7 +17098,7 @@ function _renderS4PostRecordSection(wrap,homeText,options){
         (options.allowNoticeWrite?'<div class="s4n-postrecord-notice-action"><button class="s4n-home-dl-btn" onclick="_s4TkGoNoticeWrite()">우리 반 알림장으로 바로 작성하기</button></div>':'')+
       '</div>'+
       '<div class="s4n-postrecord-pane'+activeClass('observation')+'" data-record-pane="observation">'+
-        '<div class="s4n-postrecord-content-head"><div class="s4n-postrecord-content-title">활동평가</div><button class="s4n-postrecord-copy" type="button" onclick="_s4CopyPostRecord(\'observation\')">전체 복사하기</button></div>'+
+        '<div class="s4n-postrecord-content-head"><div class="s4n-postrecord-content-title">놀이 기록 및 지원 계획</div><button class="s4n-postrecord-copy" type="button" onclick="_s4CopyPostRecord(\'observation\')">전체 복사하기</button></div>'+
         '<section class="s4n-postrecord-observe-section"><h4>관찰 내용</h4><p>'+_escHtml(record.observation)+'</p></section>'+
         '<section class="s4n-postrecord-observe-section"><h4>발달적 의미 및 해석</h4><p>'+_escHtml(record.meaning)+'</p></section>'+
         '<section class="s4n-postrecord-observe-section"><h4>교사 지원 방향</h4><p>'+_escHtml(record.support)+'</p></section>'+
@@ -17529,6 +18289,53 @@ function _renderLessonDoc(){
     '<div class="lpmx-footer"><span>KIDKIDS AI AGENT</span><span>출력일: '+dateStr+'</span></div>';
 }
 
+
+/* ══ STEP 03 AI 결과 평가 — 관리자와 공유하는 localStorage 구조 ═══════════════
+   외부 API 미연동 프로토타입이며, 부정 평가는 자동 복구를 발생시키지 않는다. */
+var AI_AGENT_FEEDBACK_KEY='ai-agent-shared-feedback-v1';
+var _S4_FEEDBACK_REASONS=[
+  '검색 주제와 관련 없는 결과예요.','연령에 맞지 않는 활동이에요.','활용할 자료가 부족해요.',
+  '놀이 흐름이 적절하지 않아요.','잘못된 정보가 있어요.','자료가 열리지 않아요.','기타'
+];
+function _s4FbEsc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function _s4FbNow(){var d=new Date(),p=function(n){return String(n).padStart(2,'0');};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function _s4FbHash(text){var h=2166136261,s=String(text||'');for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(36).toUpperCase();}
+function _s4FbRead(){try{var x=JSON.parse(localStorage.getItem(AI_AGENT_FEEDBACK_KEY));if(x&&x.version===1&&Array.isArray(x.feedbacks))return x;}catch(e){}return {version:1,feedbacks:[]};}
+function _s4FbWrite(store){store.updatedAt=new Date().toISOString();localStorage.setItem(AI_AGENT_FEEDBACK_KEY,JSON.stringify(store));}
+function _s4FeedbackContext(){
+  var payload=(typeof _s4BuildResultPayload==='function')?_s4BuildResultPayload():{};
+  var p=window._searchParams||{},s=window._step2Params||{};
+  var flow=(window._s4FlowArr||[]).map(function(x){return x.title||x.stepName||x.label||'';});
+  var signature=[payload.title,p.searchKeyword,p.selectedAge,p.selectedMonthTheme,s.selectedDirectionLabel,flow.join('|')].join('::');
+  var key=_s4FbHash(signature||'STEP03');
+  return {
+    resultId:window._s4FeedbackResultId||('AIRES-'+key), requestId:window._s4FeedbackRequestId||('REQ-FRONT-'+key), memberNo:'M10003',memberId:'teacher77',
+    query:p.searchKeyword||s.selectedSubTheme||payload.title||'',
+    conditions:{age:p.selectedAge||payload.age||'',month:p.selectedMonthTheme||payload.month||'',time:p.selectedTime||'',direction:s.selectedDirectionLabel||payload.direction||''},
+    resultSnapshot:payload, model:'프로토타입 AI 모델 · API 미연동',kidsMembership:'정회원',aiPassStatus:'미구매',chargeType:'무료',deducted:true
+  };
+}
+function _s4GetCurrentFeedback(){var ctx=_s4FeedbackContext(),store=_s4FbRead();return store.feedbacks.find(function(x){return x.resultId===ctx.resultId;})||null;}
+function _s4RenderFeedbackDone(item){return '<div class="s4-feedback-head"><div><div class="s4-feedback-title" id="s4FeedbackTitle">추천된 놀이와 자료가 도움이 되었나요?</div><div class="s4-feedback-sub">평가는 선택사항이며 자료 활용과 다운로드에는 영향을 주지 않아요.</div></div></div>'+ '<div class="s4-feedback-done"><span class="s4-feedback-done-icon">✓</span><div><b>소중한 의견 감사합니다.</b><span>더 좋은 놀이와 자료를 추천할 수 있도록 개선할게요.</span></div><button class="s4-feedback-edit" type="button" onclick="_s4EditFeedback()">평가 수정</button></div>';}
+function _renderS4ResultFeedback(editing){
+  var root=document.getElementById('s4FeedbackContent');if(!root)return;
+  var item=_s4GetCurrentFeedback();if(item&&!editing){root.innerHTML=_s4RenderFeedbackDone(item);return;}
+  var current=item||{sentiment:'',reasons:[],comment:''};
+  root.innerHTML='<div class="s4-feedback-head"><div><div class="s4-feedback-title" id="s4FeedbackTitle">추천된 놀이와 자료가 도움이 되었나요?</div><div class="s4-feedback-sub">평가는 선택사항이며 자료 활용과 다운로드에는 영향을 주지 않아요.</div></div></div>'+ '<div class="s4-feedback-actions"><button class="s4-feedback-btn'+(current.sentiment==='positive'?' is-selected':'')+'" type="button" onclick="_s4SavePositiveFeedback()"><span aria-hidden="true">👍</span> 도움이 됐어요</button><button class="s4-feedback-btn negative'+(current.sentiment==='negative'?' is-selected':'')+'" type="button" onclick="_s4OpenNegativeFeedback()"><span aria-hidden="true">👎</span> 아쉬워요</button></div><div class="s4-feedback-detail" id="s4FeedbackDetail" style="display:'+(current.sentiment==='negative'?'block':'none')+'"><div class="s4-feedback-detail-title">아쉬웠던 이유를 모두 선택해 주세요.</div><div class="s4-feedback-reasons">'+_S4_FEEDBACK_REASONS.map(function(reason,i){return '<label class="s4-feedback-reason"><input type="checkbox" name="s4FeedbackReason" value="'+_s4FbEsc(reason)+'" '+((current.reasons||[]).indexOf(reason)!==-1?'checked':'')+' onchange="_s4SyncFeedbackSubmit()"><span>'+_s4FbEsc(reason)+'</span></label>';}).join('')+'</div><textarea class="s4-feedback-opinion" id="s4FeedbackOpinion" maxlength="500" placeholder="추가 의견이 있다면 자유롭게 남겨 주세요. (선택)">'+_s4FbEsc(current.comment||'')+'</textarea><div class="s4-feedback-detail-actions"><button class="s4-feedback-cancel" type="button" onclick="_s4CancelFeedback()">취소</button><button class="s4-feedback-submit" id="s4FeedbackSubmit" type="button" onclick="_s4SaveNegativeFeedback()">의견 보내기</button></div></div>';
+  _s4SyncFeedbackSubmit();
+}
+function _s4OpenNegativeFeedback(){var d=document.getElementById('s4FeedbackDetail');if(d)d.style.display='block';document.querySelectorAll('.s4-feedback-btn').forEach(function(b){b.classList.remove('is-selected');});var b=document.querySelector('.s4-feedback-btn.negative');if(b)b.classList.add('is-selected');_s4SyncFeedbackSubmit();}
+function _s4SelectedReasons(){return Array.prototype.slice.call(document.querySelectorAll('input[name="s4FeedbackReason"]:checked')).map(function(x){return x.value;});}
+function _s4SyncFeedbackSubmit(){var b=document.getElementById('s4FeedbackSubmit');if(b)b.disabled=_s4SelectedReasons().length===0;}
+function _s4UpsertFeedback(sentiment,reasons,comment){
+  var ctx=_s4FeedbackContext(),store=_s4FbRead(),now=_s4FbNow(),idx=store.feedbacks.findIndex(function(x){return x.resultId===ctx.resultId;}),old=idx>=0?store.feedbacks[idx]:null;
+  var item={feedbackId:old?old.feedbackId:'FB-'+Date.now(),memberNo:ctx.memberNo,memberId:ctx.memberId,requestId:ctx.requestId,resultId:ctx.resultId,query:ctx.query,conditions:ctx.conditions,resultSnapshot:ctx.resultSnapshot,model:ctx.model,kidsMembership:ctx.kidsMembership,aiPassStatus:ctx.aiPassStatus,chargeType:ctx.chargeType,deducted:ctx.deducted,sentiment:sentiment,reasons:reasons||[],comment:comment||'',createdAt:old?old.createdAt:now,updatedAt:old?now:'',reviewStatus:old?old.reviewStatus:'미검토',reviewMemo:old?old.reviewMemo:'',reviewedAt:old?old.reviewedAt:'',reviewedBy:old?old.reviewedBy:'',recovered:old?!!old.recovered:false,recoveryLedgerId:old?old.recoveryLedgerId:''};
+  if(idx>=0)store.feedbacks[idx]=item;else store.feedbacks.unshift(item);_s4FbWrite(store);_renderS4ResultFeedback(false);
+}
+function _s4SavePositiveFeedback(){_s4UpsertFeedback('positive',[],'');}
+function _s4SaveNegativeFeedback(){var reasons=_s4SelectedReasons();if(!reasons.length)return;_s4UpsertFeedback('negative',reasons,(document.getElementById('s4FeedbackOpinion')||{}).value||'');}
+function _s4EditFeedback(){_renderS4ResultFeedback(true);}
+function _s4CancelFeedback(){_renderS4ResultFeedback(false);}
 
 /* restart */
 function restart(){
