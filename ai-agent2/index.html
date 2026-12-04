@@ -93,6 +93,13 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 }
 #view-content-detail{display:none;}
 
+/* 콘텐츠마켓: 카테고리 호버 확대 */
+.kf-cats > a > span:first-child{transition:transform .22s cubic-bezier(.34,1.56,.64,1),box-shadow .22s;}
+.kf-cats > a > span:last-child{transition:color .2s;}
+.kf-cats > a:hover > span:first-child,.kf-cats > a:focus-visible > span:first-child{transform:scale(1.18) translateY(-3px);box-shadow:0 8px 18px rgba(26,46,64,.16);}
+.kf-cats > a:hover > span:last-child{color:#1479AD;}
+.kf-cats > a:active > span:first-child{transform:scale(1.06);}
+@media (prefers-reduced-motion:reduce){.kf-cats > a > span:first-child{transition:none;}}
 /* 콘텐츠마켓: 호버 오버레이 + 장바구니 */
 .kf-thumb{position:relative;}
 .kf-ov{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(15,30,45,.58);opacity:0;pointer-events:none;transition:opacity .18s;border-radius:inherit;}
@@ -5382,6 +5389,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
 .s4-feedback-done{display:flex;align-items:center;gap:12px;margin-top:17px;padding:14px;border-radius:11px;background:#f1fbf7;border:1px solid #c9eadb}.s4-feedback-done-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#dff5e9;color:#138153;font-weight:900}.s4-feedback-done b{display:block;color:#176444;font-size:13px}.s4-feedback-done span{display:block;margin-top:2px;color:#5e7d70;font-size:11.5px}.s4-feedback-edit{margin-left:auto;padding:6px 9px;border:0;background:transparent;color:var(--primary-dark);font-size:11px;font-weight:800;cursor:pointer}
 @media(max-width:700px){.s4-feedback{padding:20px 17px}.s4-feedback-reasons{grid-template-columns:1fr}.s4-feedback-btn{flex:1 1 130px}.s4-feedback-done{align-items:flex-start}.s4-feedback-edit{white-space:nowrap}}
 </style>
+<link rel="stylesheet" href="content-detail-redesign.css"/>
 </head>
 <body>
 
@@ -5428,7 +5436,6 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
       <div class="sb-icon">🛍️</div>
       <div class="sb-menu-text">
         <span class="sb-shine">콘텐츠마켓</span><span class="sb-phase">(2차)</span>
-        <span class="sb-menu-sub">내부 자료 기반 놀이자료 모음</span>
       </div>
     </button>
 
@@ -5841,27 +5848,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
   <section class="kf-hero" aria-label="에디터 추천" style="background: #FFFFFF; padding: 28px 0 32px">
     <div class="kf-pad" style="max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; flex-direction: column; gap: 16px">
       <div class="kf-scroll" style="display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory">
-        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #CFEFFC; color: #0E4A66; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box">
-          <div style="position: absolute; right: -60px; top: -50px; width: 240px; height: 240px; border-radius: 50%; background: #9ADCF6"></div>
-          <div style="position: absolute; right: 60px; top: 120px; width: 90px; height: 90px; border-radius: 24px; transform: rotate(18deg); background: #FFFFFF"></div>
-          <span style="position: relative; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #FFFFFF; color: #1a2e40">에디터 추천</span>
-          <strong class="kf-bannertitle" style="position: relative; margin-top: 12px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.2">새학기 첫 주,<br>이 수업이면 충분해요</strong>
-          <span style="position: relative; margin-top: 10px; font-size: 14px; font-weight: 500">적응기 수업계획서 묶음 · 이수연 선생님</span>
-        </a>
-        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #CFF5E3; color: #0F5132; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box">
-          <div style="position: absolute; right: -60px; top: -50px; width: 240px; height: 240px; border-radius: 50%; background: #94E3BF"></div>
-          <div style="position: absolute; right: 60px; top: 120px; width: 90px; height: 90px; border-radius: 24px; transform: rotate(18deg); background: #FFFFFF"></div>
-          <span style="position: relative; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #FFFFFF; color: #1a2e40">이번 주 급상승</span>
-          <strong class="kf-bannertitle" style="position: relative; margin-top: 12px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.2">씨앗 하나로<br>4주 텃밭 프로젝트</strong>
-          <span style="position: relative; margin-top: 10px; font-size: 14px; font-weight: 500">AI로 만들고 선생님이 다듬은 수업 · 오세린 선생님</span>
-        </a>
-        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #FFF1B8; color: #6B4E00; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box">
-          <div style="position: absolute; right: -60px; top: -50px; width: 240px; height: 240px; border-radius: 50%; background: #FFE066"></div>
-          <div style="position: absolute; right: 60px; top: 120px; width: 90px; height: 90px; border-radius: 24px; transform: rotate(18deg); background: #FFFFFF"></div>
-          <span style="position: relative; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 6px; background: #FFFFFF; color: #1a2e40">무료 공개</span>
-          <strong class="kf-bannertitle" style="position: relative; margin-top: 12px; font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: 400; font-size: 32px; line-height: 1.2">우리 반 이름표<br>도안 12종</strong>
-          <span style="position: relative; margin-top: 10px; font-size: 14px; font-weight: 500">내려받아 바로 출력 · 박준호 선생님</span>
-        </a>
+        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #CFEFFC; color: #0E4A66; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box"><img src="image/market-banner-newterm-c.png" alt="에디터 추천 · 새학기 첫 주, 이 수업이면 충분해요 — 적응기 수업계획서 묶음 · 이수연 선생님" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></a>
+        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #CFF5E3; color: #0F5132; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box"><img src="image/market-banner-seed-c.png" alt="이번 주 급상승 · 씨앗 하나로 4주 텃밭 프로젝트 — AI로 만들고 선생님이 다듬은 수업 · 오세린 선생님" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></a>
+        <a href="#" class="kf-banner" style="flex: 1 0 calc((100% - 32px) / 3); min-width: 0; height: 300px; position: relative; overflow: hidden; border-radius: 20px; background: #FFF1B8; color: #6B4E00; text-decoration: none; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; box-sizing: border-box"><img src="image/market-banner-nametag-c.png" alt="무료 공개 · 우리 반 이름표 도안 12종 — 내려받아 바로 출력 · 박준호 선생님" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></a>
       </div>
       <div style="display: flex; justify-content: center; gap: 6px" aria-hidden="true">
         <span style="width: 22px; height: 6px; border-radius: 3px; background: #1a2e40"></span>
@@ -6220,11 +6209,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
               <span style="font-size: 12px; font-weight: 700">씨앗 사진 자료</span>
             </a>
           </div>
-          <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; background: #F8FAFC; font-size: 13px; line-height: 1.6; color: #475569">
-            <strong style="font-size: 13px; color: #1a2e40">이 수업은 이렇게 만들어졌어요</strong>
-            <span>키드키즈 AI가 만든 수업안을 <span class="kd-tn">박준호</span> 선생님이 7세 반에서 직접 해 보고, 관찰 일지와 교사 도움말을 보완해 등록했어요.</span>
-          </div>
-        </div>
+                  </div>
       </section>
 
       <nav class="kd-tabs kd-scroll" aria-label="상세 메뉴" style="position: sticky; top: 114px; z-index: 4; display: flex; gap: 4px; overflow-x: auto; background: #F6FAFD; border-bottom: 1px solid #E2E8F0">
@@ -6250,7 +6235,6 @@ body{font-family:'Noto Sans KR',sans-serif;background:#f5faff;color:var(--gray-8
               <span style="font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 14px; background: #EFF9FF; color: #0E5F88">인증 교사</span>
             </div>
             <span style="font-size: 13px; color: #64748B">부산 해운대어린이집 · 7세 반 담임 · 경력 [N]년</span>
-            <span style="font-size: 14px; line-height: 1.6; color: #334155">[선생님 한 줄 소개 — 예: 바깥 놀이와 자연탐구 수업을 주로 만들어요]</span>
           </div>
           <div style="display: flex; gap: 8px; flex: 0 0 auto">
             <button style="height: 42px; padding: 0 16px; border-radius: 10px; border: 0; background: #1479AD; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer">팔로우</button>
@@ -13119,6 +13103,8 @@ function mkInitHover(){
   var root=document.getElementById('view-archive');
   if(!root||root.dataset.mkInit)return;
   root.dataset.mkInit='1';
+  mkAutoSlide(root);
+  mkHeroSlide(root);
   var specs=[
     {sel:'.kf-new > a > div:first-child', title:'.kf-ctitle strong'},
     {sel:'.kf-poster > span:first-child', title:'.kf-ptitle'},
@@ -13145,6 +13131,99 @@ function mkInitHover(){
   root.querySelectorAll('ol li > a').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();kdOpen(a);});
   });
+}
+/* ── 3월 새학기 적응 주간: 무한 자동 슬라이드 (호버·터치 시 일시정지) ── */
+function mkAutoSlide(root){
+  var first=root.querySelector('.kf-poster');
+  if(!first)return;
+  var box=first.parentElement;
+  var origs=Array.prototype.slice.call(box.children);
+  origs.forEach(function(n){
+    var c=n.cloneNode(true);
+    c.setAttribute('aria-hidden','true');c.setAttribute('tabindex','-1');
+    box.appendChild(c);
+  });
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var pos=0,paused=false,resumeT=null;
+  function pause(){paused=true;clearTimeout(resumeT);}
+  function resume(d){clearTimeout(resumeT);resumeT=setTimeout(function(){pos=box.scrollLeft;paused=false;},d||0);}
+  box.addEventListener('mouseenter',pause);
+  box.addEventListener('mouseleave',function(){resume(0);});
+  box.addEventListener('focusin',pause);
+  box.addEventListener('focusout',function(){resume(0);});
+  box.addEventListener('touchstart',pause,{passive:true});
+  box.addEventListener('touchend',function(){resume(1800);},{passive:true});
+  box.addEventListener('wheel',function(){pause();resume(1800);},{passive:true});
+  (function tick(){
+    var v=document.getElementById('view-archive');
+    if(v&&v.style.display==='block'&&!paused){
+      var half=box.children[origs.length].offsetLeft-box.children[0].offsetLeft;
+      if(half>0){
+        pos+=0.6;
+        if(pos>=half)pos-=half;
+        box.scrollLeft=pos;
+      }
+    }
+    requestAnimationFrame(tick);
+  })();
+}
+/* ── 에디터 추천 배너: 한 칸씩 자동 슬라이드 + 점 네비게이션 ── */
+function mkHeroSlide(root){
+  var box=root.querySelector('.kf-hero .kf-scroll');
+  if(!box)return;
+  var dotsBox=box.nextElementSibling;
+  var origs=Array.prototype.slice.call(box.children);
+  var n=origs.length;
+  if(n<2)return;
+  origs.forEach(function(el){
+    var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');c.setAttribute('tabindex','-1');box.appendChild(c);
+  });
+  var idx=0,paused=false,timer=null,resumeT=null;
+  var dots=[];
+  if(dotsBox){
+    dotsBox.removeAttribute('aria-hidden');dotsBox.innerHTML='';
+    for(var i=0;i<n;i++){(function(i){
+      var b=document.createElement('button');
+      b.type='button';b.setAttribute('aria-label',(i+1)+'번째 배너');
+      b.style.cssText='border:0;padding:0;height:6px;border-radius:3px;cursor:pointer;transition:width .25s,background .25s;';
+      b.addEventListener('click',function(){go(i);restart();});
+      dotsBox.appendChild(b);dots.push(b);
+    })(i);}
+  }
+  function paint(){dots.forEach(function(b,i){var on=i===idx%n;b.style.width=on?'22px':'6px';b.style.background=on?'#1a2e40':'#CBD5E1';});}
+  function left(i){return box.children[i].offsetLeft-box.children[0].offsetLeft;}
+  function go(i){idx=i;paint();box.scrollTo({left:left(i),behavior:'smooth'});}
+  function next(){
+    var v=document.getElementById('view-archive');
+    if(paused||!v||v.style.display!=='block')return;
+    if(idx>=n){box.scrollTo({left:0,behavior:'auto'});idx=0;}
+    go(idx+1);
+    if(idx>=n){setTimeout(function(){box.scrollTo({left:0,behavior:'auto'});idx=0;paint();},700);}
+  }
+  function restart(){clearInterval(timer);timer=setInterval(next,4000);}
+  function pause(){paused=true;}
+  function resume(d){clearTimeout(resumeT);resumeT=setTimeout(function(){paused=false;},d||0);}
+  box.addEventListener('mouseenter',pause);box.addEventListener('mouseleave',function(){resume(0);});
+  box.addEventListener('focusin',pause);box.addEventListener('focusout',function(){resume(0);});
+  box.addEventListener('touchstart',pause,{passive:true});
+  box.addEventListener('touchend',function(){resume(3000);},{passive:true});
+  /* 가운데 배너만 크게 강조, 양옆은 작게·흐리게 */
+  function emph(){
+    var bx=box.getBoundingClientRect();var cx=bx.left+bx.width/2;
+    Array.prototype.forEach.call(box.children,function(el){
+      var r=el.getBoundingClientRect();
+      var t=Math.min(1,Math.abs(r.left+r.width/2-cx)/r.width);
+      el.style.transform='scale('+(1-0.1*t).toFixed(3)+')';
+      el.style.filter='brightness('+(1-0.5*t).toFixed(3)+')';
+      el.style.zIndex=t<0.5?2:1;
+    });
+  }
+  box.style.paddingTop='8px';box.style.paddingBottom='8px';
+  box.addEventListener('scroll',emph,{passive:true});
+  window.addEventListener('resize',emph);
+  emph();setTimeout(emph,100);
+  paint();
+  if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))restart();
 }
 /* ── 콘텐츠 상세 ── */
 var kdCur={title:''};
@@ -18355,6 +18434,7 @@ function restart(){
 }
 
 </script>
+<script src="content-detail-redesign.js"></script>
 
 </div><!-- /layout-wrap -->
 </body>
